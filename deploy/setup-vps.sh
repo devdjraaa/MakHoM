@@ -4,7 +4,7 @@
 set -euo pipefail
 
 APP_USER="novafriq"
-REPO_URL="${REPO_URL:-https://github.com/devdjraaa/MakHom.git}"
+REPO_URL="${REPO_URL:-https://github.com/devdjraaa/MakHoM.git}"
 APP_DIR="/home/${APP_USER}/MakHom"
 
 echo "==> Mise à jour du système"

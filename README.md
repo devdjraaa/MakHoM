@@ -19,7 +19,7 @@ Le serveur fait tourner l'application avec **PM2** (sur le port 3000, en local) 
 
 ```bash
 ssh root@<IP_DU_VPS>
-curl -fsSL https://raw.githubusercontent.com/devdjraaa/MakHom/main/deploy/setup-vps.sh -o setup-vps.sh
+curl -fsSL https://raw.githubusercontent.com/devdjraaa/MakHoM/main/deploy/setup-vps.sh -o setup-vps.sh
 bash setup-vps.sh
 ```
 
