@@ -50,13 +50,6 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .scene-voile{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(13 12 10/.78) 0%,rgb(13 12 10/.5) 38%,rgb(13 12 10/0) 68%),linear-gradient(0deg,rgb(13 12 10/.6) 0%,rgb(13 12 10/0) 45%)}
 .scene-titre{padding:120px var(--gouttiere) clamp(56px,10vh,104px);max-width:1180px}
 .scene-titre h1{font-size:clamp(3.1rem,8.4vw,8rem);line-height:.93;margin:20px 0 28px}
-.scene-indice{position:absolute;right:var(--gouttiere);bottom:clamp(44px,9vh,100px);display:flex;align-items:center;gap:10px;font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;color:rgb(241 236 227/.75)}
-.scene-rail{position:absolute;right:var(--gouttiere);top:50%;transform:translateY(-50%);display:grid;gap:14px;list-style:none;margin:0;padding:18px 0 18px 28px;font-size:.8125rem;letter-spacing:.06em;color:rgb(241 236 227/.78);text-shadow:0 1px 10px rgb(0 0 0/.7);background:radial-gradient(closest-side,rgb(13 12 10/.42),rgb(13 12 10/0))}
-.scene-rail li{display:flex;align-items:center;justify-content:flex-end;gap:12px}
-.scene-rail li::after{content:'';width:16px;height:1px;background:currentColor}
-.scene-rail li.actif{color:var(--texte)}
-.scene-rail li.actif::after{width:40px;background:var(--laiton)}
-@media(max-width:760px){.scene-rail,.scene-indice{display:none}}
 @media(max-aspect-ratio:1/1){.scene-photo img{object-position:66% 50%}}
 
 .chiffres{background:var(--orange);color:var(--texte)}
@@ -163,8 +156,6 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
       <p class="tarif">30 000 FCFA par jour · jusqu’à 6 personnes · électricité selon compteur</p>
       <div class="actions"><a class="btn btn-principal" href="#reserver">Réserver mes dates</a><a class="btn btn-secondaire" data-question href="https://wa.me/2290155510000?text=Bonjour%2C%20j%E2%80%99ai%20une%20question%20sur%20l%E2%80%99appartement%20de%20Zopah%2C%20Abomey-Calavi."><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Poser une question</a></div>
     </div>
-    <p class="scene-indice" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-bas"/></svg>Défilez pour visiter</p>
-    <ol class="scene-rail" aria-hidden="true"><li class="actif">Séjour</li><li>Salon</li><li>Repas</li><li>Cuisine</li><li>Chambre</li><li>Bain</li></ol>
   </section>
 
   <section class="chiffres" aria-label="En bref">
