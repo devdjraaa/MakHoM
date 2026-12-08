@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MakHom
 
-## Getting Started
+Application web Next.js (App Router, TypeScript, Tailwind CSS).
 
-First, run the development server:
+## Développement local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Puis ouvrez http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Déploiement sur le VPS
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Le serveur fait tourner l'application avec **PM2** (sur le port 3000, en local) derrière **Nginx** (port 80).
 
-## Learn More
+### 1. Première installation (une seule fois, en root)
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+ssh root@<IP_DU_VPS>
+curl -fsSL https://raw.githubusercontent.com/devdjraaa/MakHom/main/deploy/setup-vps.sh -o setup-vps.sh
+bash setup-vps.sh
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Le script installe Node.js 22, PM2, Nginx et le pare-feu, clone le dépôt dans
+`/home/novafriq/MakHom`, compile et démarre l'application.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> Si le dépôt est privé, clonez-le d'abord à la main (avec un jeton ou une clé SSH),
+> puis relancez le script.
 
-## Deploy on Vercel
+### 2. Mises à jour
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+ssh novafriq@<IP_DU_VPS>
+bash ~/MakHom/deploy/deploy.sh
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. Nom de domaine (plus tard)
+
+1. Faites pointer le domaine (enregistrement A) vers l'IP du VPS.
+2. Remplacez `server_name _;` par votre domaine dans `/etc/nginx/sites-available/makhom`.
+3. Activez le HTTPS :
+
+```bash
+apt install -y certbot python3-certbot-nginx
+certbot --nginx -d votredomaine.com -d www.votredomaine.com
+```
+
+## Commandes utiles sur le serveur
+
+- `pm2 status` : état de l'application
+- `pm2 logs makhom` : journaux
+- `curl http://127.0.0.1:3000/api/health` : vérification
