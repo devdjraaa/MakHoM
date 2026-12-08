@@ -1,0 +1,56 @@
+{
+  "chambre": {
+    "largeur": 1280,
+    "hauteur": 850,
+    "tailles": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "cuisine": {
+    "largeur": 1280,
+    "hauteur": 851,
+    "tailles": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "salle-a-manger": {
+    "largeur": 1280,
+    "hauteur": 851,
+    "tailles": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "salle-de-bain": {
+    "largeur": 1280,
+    "hauteur": 838,
+    "tailles": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "salon": {
+    "largeur": 1280,
+    "hauteur": 851,
+    "tailles": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "sejour": {
+    "largeur": 1280,
+    "hauteur": 851,
+    "tailles": [
+      640,
+      960,
+      1280
+    ]
+  }
+}
