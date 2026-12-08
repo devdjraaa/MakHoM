@@ -5,7 +5,7 @@
  */
 import { boutonQuestion, boutonReserver, entete, listeConditions, listeEssentiel, listeFaq, listeTarif, logement, photo, piedDePage, pieces, prix, reservation, lieu } from '../partiels.mjs';
 
-const cartes = pieces
+const cartes = () => pieces
   .map((p, i) => `<li class="carte" style="--i:${i}">
     <figure>
       ${photo(p.photo, p.alt, { sizes: '(max-width: 700px) 80vw, 760px', impatient: true })}
@@ -126,7 +126,7 @@ ${entete()}
   <section class="courbe" id="visite" aria-labelledby="t-visite">
     <div class="courbe-cadre">
       <div class="courbe-tete"><h2 id="t-visite" class="mono">La visite · ${pieces.length} vues</h2><p class="mono courbe-compteur" aria-hidden="true"><span data-compteur>01</span> / ${String(pieces.length).padStart(2, '0')}</p></div>
-      <div class="courbe-scene"><ol class="anneau" role="list">${cartes}</ol></div>
+      <div class="courbe-scene"><ol class="anneau" role="list">${cartes()}</ol></div>
     </div>
   </section>
 

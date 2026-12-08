@@ -1,14 +1,16 @@
 /*
- * Construit les propositions dans public/propositions/ :
- *   index.html          la page de choix
- *   <id>/index.html     une page par modèle
+ * Construit le site statique dans public/ :
+ *   index.html                       la page d'accueil du site : la version retenue
+ *   propositions/index.html          la page de choix des maquettes
+ *   propositions/<id>/index.html     une page par maquette
+ * Toutes les pages partagent public/assets/ (photos, polices, scripts, styles).
  * Usage : node propositions/construire.mjs
- * Prérequis (une fois) : node propositions/outils/preparer.mjs (photos, polices, scripts).
+ * Prérequis (une fois) : python propositions/outils/photos.py et node propositions/outils/preparer.mjs.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { echap, logement, lieu, page, photo, prix } from './partiels.mjs';
+import { cheminAssets, echap, logement, lieu, page, photo, prix } from './partiels.mjs';
 import visite from './modeles/01-visite.mjs';
 import arche from './modeles/02-arche.mjs';
 import courbe from './modeles/03-courbe.mjs';
@@ -17,24 +19,38 @@ import pagne from './modeles/05-pagne.mjs';
 import simples from './modeles/simples.mjs';
 import retenue from './modeles/retenue.mjs';
 
-const SORTIE = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'propositions');
+const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
+const SORTIE = join(PUBLIC, 'propositions');
 const animes = [visite, arche, courbe, carnet, pagne];
 const tous = [...animes, ...simples];
 
+function ecrire(fichier, html, nom) {
+  // Garde-fous : aucune ressource d'un autre site, aucune animation en boucle, un seul titre principal.
+  if (/(src|href)="https?:\/\/(?!wa\.me)/.test(html)) throw new Error(`${nom} : ressource externe`);
+  if (/infinite/.test(html)) throw new Error(`${nom} : animation en boucle`);
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error(`${nom} : il faut un seul h1`);
+  mkdirSync(dirname(fichier), { recursive: true });
+  writeFileSync(fichier, html);
+  console.log(nom, Math.round(html.length / 1024), 'Ko');
+}
+
+// Page d'accueil du site : la version retenue, sans étiquette de maquette, référençable.
+cheminAssets('assets');
+ecrire(join(PUBLIC, 'index.html'), page({ ...retenue, maquette: false, corps: retenue.corps() }), 'index.html (accueil du site)');
+
+// Maquettes, deux niveaux sous public/.
+cheminAssets('../../assets');
 [retenue, ...tous].forEach((m) => {
   const i = tous.indexOf(m);
   const html = page({ ...m, numero: String(i + 1).padStart(2, '0'), total: tous.length, corps: m.corps() });
-  // Garde-fous : aucune ressource d'un autre site, aucune animation en boucle, un seul titre principal.
-  if (/(src|href)="https?:\/\/(?!wa\.me)/.test(html)) throw new Error(`${m.id} : ressource externe`);
-  if (/infinite/.test(html)) throw new Error(`${m.id} : animation en boucle`);
-  if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error(`${m.id} : il faut un seul h1`);
-  mkdirSync(join(SORTIE, m.id), { recursive: true });
-  writeFileSync(join(SORTIE, m.id, 'index.html'), html);
-  console.log(`${m.id}/index.html`, Math.round(html.length / 1024), 'Ko');
+  ecrire(join(SORTIE, m.id, 'index.html'), html, `propositions/${m.id}/index.html`);
 });
 
+// Page de choix, un niveau sous public/.
+cheminAssets('../assets');
+
 const carte = (m, i, num = String(i + 1).padStart(2, '0')) => `<li><a class="choix" href="${m.id}/index.html">
-  <figure>${photo(m.vignette, '', { sizes: '(max-width: 700px) 92vw, 380px' }).replace(/src="\.\.\/assets/g, 'src="assets').replace(/\.\.\/assets/g, 'assets')}</figure>
+  <figure>${photo(m.vignette, '', { sizes: '(max-width: 700px) 92vw, 380px' })}</figure>
   <div><p class="choix-num">${num}</p><h3>${m.nom}</h3><p>${echap(m.resume)}</p>${m.signature ? `<p class="choix-signature">${echap(m.signature)}</p>` : ''}</div>
 </a></li>`;
 
@@ -46,7 +62,7 @@ const index = `<!doctype html>
 <title>Propositions · ${logement.marque}</title>
 <meta name="description" content="Propositions de site pour l’appartement meublé de ${lieu}.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="assets/polices/polices.css">
+<link rel="stylesheet" href="../assets/polices/polices.css">
 <style>
 :root{--fond:#f4f3f0;--texte:#18181b;--doux:#5d5d63;--ligne:#e2e0db;--carte:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:400 1.0625rem/1.55 'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -84,10 +100,10 @@ figure{margin:0}.choix img{display:block;width:100%;aspect-ratio:16/10;object-fi
   <ol>${animes.map(carte).join('')}</ol>
   <h2>Modèles très simples</h2><p class="sous">Aucune animation, aucun effet : une page claire.</p>
   <ol start="6">${simples.map((m, i) => carte(m, i + animes.length)).join('')}</ol>
-  <p class="note">Maquettes de travail, non référencées par les moteurs de recherche. Le numéro WhatsApp, les originaux des photos et quelques précisions restent à fournir avant la version finale.</p>
+  <p class="note">Maquettes de travail, non référencées par les moteurs de recherche. La version retenue est en ligne comme page d’accueil du site. Les originaux des photos et quelques précisions restent à fournir.</p>
 </main>
 </body>
 </html>
 `;
 writeFileSync(join(SORTIE, 'index.html'), index);
-console.log('index.html');
+console.log('propositions/index.html');

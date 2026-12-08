@@ -23,9 +23,9 @@ export const logement = {
   annulationJours: 7,
   // Contrat, article 7
   vehicules: 1,
-  // À COMPLÉTER : numéro WhatsApp de réservation, chiffres seulement avec l'indicatif (ex. 2290100000000).
-  // Vide : le bouton ouvre WhatsApp sur le choix du contact, avec le message prérempli.
-  whatsapp: '',
+  // Numéro WhatsApp de réservation, fourni le 2026-12-08 : +229 01 55 51 00 00 (Bénin, numéro à 10 chiffres).
+  // Chiffres seulement, indicatif compris, sans « + » : c'est le format des liens wa.me.
+  whatsapp: '2290155510000',
 };
 
 /** Les espaces, dans l'ordre de la visite. Textes limités à ce que les photos montrent. */

@@ -6,7 +6,7 @@
 import { boutonQuestion, boutonReserver, entete, ligneTarif, listeConditions, listeEssentiel, listeFaq, listeTarif, logement, photo, piedDePage, pieces, prix, reservation, lieu } from '../partiels.mjs';
 
 const ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-const salles = pieces
+const salles = () => pieces
   .map((p, i) => `<article class="salle${i % 2 ? ' salle--inverse' : ''}" data-reveal>
     <figure class="salle-arche">${photo(p.photo, p.alt, { sizes: '(max-width: 860px) 92vw, 46vw', attrs: 'data-a' })}</figure>
     <div class="salle-texte"><p class="salle-num">${ROMAINS[i]}</p><h3>${p.nom}</h3><p>${p.texte}</p></div>
@@ -137,7 +137,7 @@ ${entete()}
 
   <section class="bloc" id="visite" aria-labelledby="t-visite">
     <div class="bloc-tete bloc-tete--centre" data-reveal><p class="surtitre">La visite</p><h2 id="t-visite">Six vues, <em>pièce par pièce.</em></h2></div>
-    <div class="salles">${salles}</div>
+    <div class="salles">${salles()}</div>
   </section>
 
   <section class="bande" id="essentiel" aria-labelledby="t-essentiel">

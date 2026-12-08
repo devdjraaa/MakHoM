@@ -3,7 +3,10 @@ import { readFileSync } from 'node:fs';
 import { conditions, essentiel, faq, fcfa, lieu, logement, pieces } from './donnees.mjs';
 
 const manifeste = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 'utf8'));
-export const ASSETS = '../assets';
+// Chemin relatif vers public/assets, selon l'emplacement de la page construite :
+// « assets » pour la page d'accueil, « ../assets » pour la page de choix, « ../../assets » pour une proposition.
+export let ASSETS = '../assets';
+export function cheminAssets(chemin) { ASSETS = chemin; }
 export const prix = fcfa(logement.prixJour);
 export { conditions, essentiel, faq, fcfa, lieu, logement, pieces };
 
@@ -170,7 +173,7 @@ const flottant = () =>
  * anime : charge GSAP, ScrollTrigger, Lenis et mouvement.js ; `script` est le corps de la fonction d'animation,
  * appelée avec (gsap, ScrollTrigger, lenis).
  */
-export function page({ id, numero, total, nom, titre, description, theme, css, corps, script = '', anime = false, zoom = false, badge = '' }) {
+export function page({ id, numero, total, nom, titre, description, theme, css, corps, script = '', anime = false, zoom = false, badge = '', maquette = true }) {
   const donnees = { prixJour: logement.prixJour, wifiSemaine: logement.wifiSemaine, menage: logement.menage, capacite: logement.capacite, whatsapp: logement.whatsapp, lieu };
   const tete = anime
     ? `<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' anim');setTimeout(function(){if(!window.__mouvementPret)document.documentElement.classList.remove('anim')},2500)</script>`
@@ -178,10 +181,14 @@ export function page({ id, numero, total, nom, titre, description, theme, css, c
   const scripts = [...(anime ? ['scripts/gsap.min.js', 'scripts/ScrollTrigger.min.js', 'scripts/lenis.min.js', 'mouvement.js'] : []), 'commun.js', ...(zoom ? ['zoom.js'] : [])]
     .map((s) => `<script src="${ASSETS}/${s}" defer></script>`)
     .join('\n');
-  const etiquette = badge
-    ? `<a class="maquette" href="../index.html" aria-label="Retour aux propositions (${echap(badge)})">← <b>${badge}</b></a>`
-    : `<a class="maquette" href="../index.html" aria-label="Retour aux propositions (proposition ${numero} sur ${total} : ${nom})">← <span>Proposition&nbsp;</span><b>${numero}/${total}</b>&nbsp;${nom}</a>`;
-  const init = anime && script ? `<script>document.addEventListener('DOMContentLoaded',function(){window.MakHomMouvement(function(gsap,ScrollTrigger,lenis){${script}})})</script>` : '';
+  // Site en ligne (maquette: false) : pas d'étiquette de retour aux propositions, page référençable.
+  const etiquette = !maquette
+    ? ''
+    : badge
+      ? `<a class="maquette" href="../index.html" aria-label="Retour aux propositions (${echap(badge)})">← <b>${badge}</b></a>`
+      : `<a class="maquette" href="../index.html" aria-label="Retour aux propositions (proposition ${numero} sur ${total} : ${nom})">← <span>Proposition&nbsp;</span><b>${numero}/${total}</b>&nbsp;${nom}</a>`;
+  // Si mouvement.js n'a pas pu se charger, rien n'est lancé : la page reste statique et lisible (« anim » retirée après 2,5 s).
+  const init = anime && script ? `<script>document.addEventListener('DOMContentLoaded',function(){if(window.MakHomMouvement)window.MakHomMouvement(function(gsap,ScrollTrigger,lenis){${script}})})</script>` : '';
   return `<!doctype html>
 <html lang="fr" class="no-js">
 <head>
@@ -189,7 +196,7 @@ export function page({ id, numero, total, nom, titre, description, theme, css, c
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${echap(titre)}</title>
 <meta name="description" content="${echap(description)}">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="${maquette ? 'noindex, nofollow' : 'index, follow'}">
 <meta name="theme-color" content="${theme}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 ${tete}

@@ -2,6 +2,23 @@
 
 Application web Next.js (App Router, TypeScript, Tailwind CSS).
 
+## Contenu du site
+
+La page d'accueil est un fichier statique, `public/index.html`, servi tel quel à l'adresse `/`.
+Elle est générée, avec les maquettes de `public/propositions/`, par un script sans dépendance :
+
+```bash
+node propositions/construire.mjs
+```
+
+- Les faits affichés (prix, conditions, numéro WhatsApp…) sont dans `propositions/donnees.mjs`.
+- La page d'accueil vient du modèle `propositions/modeles/retenue.mjs`.
+- Photos, polices et scripts partagés : `public/assets/`. Les photos se préparent avec
+  `python propositions/outils/photos.py`, depuis `client/photos/`. Le dossier `client/`
+  (contrat, photos sources) n'est jamais versionné.
+
+Après une modification, relancez le script, puis commitez les fichiers générés.
+
 ## Développement local
 
 ```bash

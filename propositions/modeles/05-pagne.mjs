@@ -15,7 +15,7 @@ const TEINTES = [
   ['#1d130e', '#fff8ef'],
 ];
 
-const feuilles = pieces
+const feuilles = () => pieces
   .map((p, i) => {
     const [fond, texte] = TEINTES[i];
     return `<li class="feuille" style="--i:${i};--c:${fond};--t:${texte}">
@@ -152,7 +152,7 @@ ${entete()}
 
   <section class="zone" id="visite" aria-labelledby="t-visite">
     <div class="zone-tete" data-reveal><h2 id="t-visite">La visite</h2><p>Six vues de l’appartement, du séjour à la salle de bain.</p></div>
-    <ol class="pile" role="list">${feuilles}</ol>
+    <ol class="pile" role="list">${feuilles()}</ol>
   </section>
 
   <section class="zone" id="essentiel" aria-labelledby="t-essentiel">

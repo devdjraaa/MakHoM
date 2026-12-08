@@ -12,7 +12,7 @@ const total = String(pieces.length).padStart(2, '0');
 // Montant sans l'unité (« 30 000 »), quelle que soit l'espace placée avant « FCFA ».
 const montant = prix.replace(/\s*FCFA$/, '');
 
-const vues = pieces
+const vues = () => pieces
   .map((p, i) => `<li class="vue" style="--i:${i}">
       <figure>
         ${lienZoom(p.photo, p.alt, { classe: 'vue-lien', sizes: '(max-width: 700px) 84vw, 760px', impatient: true })}
@@ -179,7 +179,7 @@ ${entete()}
         </div>
         <p class="galerie-compteur" aria-hidden="true"><span data-compteur>01</span> / ${total}</p>
       </div>
-      <div class="galerie-scene"><ol class="anneau" role="list">${vues}</ol></div>
+      <div class="galerie-scene"><ol class="anneau" role="list">${vues()}</ol></div>
     </div>
   </section>
 

@@ -9,7 +9,7 @@ import { boutonQuestion, boutonReserver, entete, ligneTarif, listeConditions, li
 // c : cadrage horizontal sur écran vertical, pour garder le sujet de la pièce (fauteuils, table, plan de travail, lit...).
 const PASSAGES = { sejour: [70, 70, 66], salon: [52, 72, 55], repas: [14, 18, 58], cuisine: [82, 46, 22], chambre: [72, 30, 36], bain: [50, 55, 40] };
 
-const plans = pieces
+const plans = () => pieces
   .map((p, i) => {
     const [x, y, c] = PASSAGES[p.id];
     return `<li class="plan" style="--px:${x}%;--py:${y}%;--cx:${c}%">
@@ -131,7 +131,7 @@ ${entete()}
 <main id="contenu">
   <section class="scene" id="accueil" aria-label="Accueil et visite" data-accueil>
     <div class="scene-cadre" id="visite">
-      <ol class="plans" role="list">${plans}</ol>
+      <ol class="plans" role="list">${plans()}</ol>
       <div class="scene-voile" aria-hidden="true"></div>
       <div class="scene-titre" data-a>
         <p class="surtitre">${logement.quartier} · ${logement.ville}</p>

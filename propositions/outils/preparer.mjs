@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const ASSETS = join(RACINE, 'public', 'propositions', 'assets');
+const ASSETS = join(RACINE, 'public', 'assets');
 const quoi = process.argv[2];
 
 // Familles et axes demandés à Google Fonts (jeu latin seulement : il couvre le français, « œ » et les espaces fines compris).

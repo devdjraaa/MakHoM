@@ -1,7 +1,7 @@
 """Photos des propositions en WebP, trois largeurs, en un seul processus (Pillow).
 
 Usage : python -I propositions/outils/photos.py
-Lit client/photos/*.jpg, écrit public/propositions/assets/photos/<nom>-<largeur>.webp
+Lit client/photos/*.jpg, écrit public/assets/photos/<nom>-<largeur>.webp
 et propositions/photos.json (dimensions, tailles disponibles).
 """
 import json
@@ -11,7 +11,7 @@ from PIL import Image, ImageOps
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 SOURCES = RACINE / "client" / "photos"
-SORTIE = RACINE / "public" / "propositions" / "assets" / "photos"
+SORTIE = RACINE / "public" / "assets" / "photos"
 LARGEURS = (640, 960, 1280)
 
 SORTIE.mkdir(parents=True, exist_ok=True)
