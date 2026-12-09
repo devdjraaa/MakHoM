@@ -1,6 +1,6 @@
 /* Morceaux de page communs aux propositions. Les faits viennent de donnees.mjs, rien n'est écrit en dur ailleurs. */
-import { readFileSync } from 'node:fs';
-import { conditions, essentiel, faq, fcfa, lieu, logement, pieces } from './donnees.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { adresseSite, conditions, essentiel, faq, fcfa, lieu, logement, partage, pieces } from './donnees.mjs';
 
 const manifeste = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 'utf8'));
 // Chemin relatif vers public/assets, selon l'emplacement de la page construite :
@@ -8,6 +8,31 @@ const manifeste = JSON.parse(readFileSync(new URL('./photos.json', import.meta.u
 export let ASSETS = '../assets';
 export function cheminAssets(chemin) { ASSETS = chemin; }
 export const prix = fcfa(logement.prixJour);
+
+/** Icônes de l'onglet et de l'écran d'accueil (fichiers créés par outils/partage.py). */
+export const icones = (assets = ASSETS) => `<link rel="icon" href="${assets}/icones/favicon.ico" sizes="32x32">
+<link rel="icon" href="${assets}/icones/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${assets}/icones/apple-touch-icon.png">`;
+
+/** Aperçu du lien quand on l'envoie (WhatsApp, Facebook, LinkedIn, X) : titre, description et image (donnees.mjs). */
+if (!existsSync(new URL(`../public/assets/partage/${partage.photo}.jpg`, import.meta.url))) {
+  throw new Error(`image d'aperçu absente : lancer « python propositions/outils/partage.py ${partage.photo} »`);
+}
+function apercu({ titre, description, enLigne }) {
+  return `<meta property="og:type" content="website">
+<meta property="og:site_name" content="${echap(logement.marque)}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="${echap(titre)}">
+<meta property="og:description" content="${echap(description)}">
+${enLigne ? `<meta property="og:url" content="${adresseSite}">
+<link rel="canonical" href="${adresseSite}">
+` : ''}<meta property="og:image" content="${adresseSite}assets/partage/${partage.photo}.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${echap(partage.alt)}">
+<meta name="twitter:card" content="summary_large_image">`;
+}
 export { conditions, essentiel, faq, fcfa, lieu, logement, pieces };
 
 export const echap = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -204,6 +229,8 @@ export function page({ id, numero, total, nom, titre, description, theme, css, c
 <meta name="robots" content="${maquette ? 'noindex, nofollow' : 'index, follow'}">
 <meta name="theme-color" content="${theme}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+${apercu({ titre, description, enLigne: !maquette })}
+${icones()}
 ${tete}
 ${precharges}<link rel="stylesheet" href="${ASSETS}/polices/polices.css">
 <link rel="stylesheet" href="${ASSETS}/commun.css">

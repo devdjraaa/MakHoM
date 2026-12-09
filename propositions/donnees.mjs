@@ -163,3 +163,18 @@ export function fcfa(n) {
 }
 
 export const lieu = `${logement.quartier}, ${logement.ville}`;
+
+/**
+ * Adresse publique du site, avec la barre finale. Sert aux aperçus des liens partagés (WhatsApp, Facebook…),
+ * qui demandent des adresses complètes. À changer ici seulement si le site passe sur son propre nom de domaine.
+ */
+export const adresseSite = 'https://devdjraaa.github.io/MakHoM/';
+
+/**
+ * Image de ces aperçus : la deuxième photo de la galerie, recadrée en 1200 × 630 par outils/partage.py.
+ * Le texte décrit ce que montre le recadrage (le climatiseur, en haut de la photo, n'y figure pas).
+ */
+export const partage = {
+  photo: pieces[1].photo,
+  alt: 'Le coin salon : deux fauteuils et un canapé en rotin tressé, coussins en pagne orange et rouge, table basse en rotin, fenêtre sur les toits',
+};

@@ -10,7 +10,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cheminAssets, echap, logement, lieu, page, photo, prix } from './partiels.mjs';
+import { cheminAssets, echap, icones, logement, lieu, page, photo, prix } from './partiels.mjs';
 import visite from './modeles/01-visite.mjs';
 import arche from './modeles/02-arche.mjs';
 import courbe from './modeles/03-courbe.mjs';
@@ -27,7 +27,8 @@ const tous = [...animes, ...simples];
 
 function ecrire(fichier, html, nom) {
   // Garde-fous : aucune ressource d'un autre site, aucune animation en boucle, un seul titre principal.
-  if (/(src|href)="https?:\/\/(?!wa\.me)/.test(html)) throw new Error(`${nom} : ressource externe`);
+  // (Le lien « canonical » n'est pas chargé : il donne l'adresse officielle de la page aux moteurs de recherche.)
+  if (/(src|href)="https?:\/\/(?!wa\.me)/.test(html.replace(/<link rel="canonical" href="[^"]*">/g, ''))) throw new Error(`${nom} : ressource externe`);
   if (/infinite/.test(html)) throw new Error(`${nom} : animation en boucle`);
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error(`${nom} : il faut un seul h1`);
   mkdirSync(dirname(fichier), { recursive: true });
@@ -63,6 +64,7 @@ const index = `<!doctype html>
 <title>Propositions · ${logement.marque}</title>
 <meta name="description" content="Propositions de site pour l’appartement meublé de ${lieu}.">
 <meta name="robots" content="noindex, nofollow">
+${icones('../assets')}
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <style>
 :root{--fond:#f4f3f0;--texte:#18181b;--doux:#5d5d63;--ligne:#e2e0db;--carte:#fff}
