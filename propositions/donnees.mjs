@@ -170,6 +170,9 @@ export const lieu = `${logement.quartier}, ${logement.ville}`;
  */
 export const adresseSite = 'https://devdjraaa.github.io/MakHoM/';
 
+/** Réalisation du site, citée en pied de page avec un lien. */
+export const credit = { nom: 'Novafriq', adresse: 'https://novafriq.africa/' };
+
 /**
  * Image de ces aperçus : la deuxième photo de la galerie, recadrée en 1200 × 630 par outils/partage.py.
  * Le texte décrit ce que montre le recadrage (le climatiseur, en haut de la photo, n'y figure pas).

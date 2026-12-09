@@ -168,11 +168,14 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .scene{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:100vh;min-height:100svh;overflow:hidden;background:#000}
 .scene-photo{position:absolute;inset:0;z-index:-2}
 .scene-photo img{width:100%;height:100%;object-fit:cover}
-.scene-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgb(13 12 10/.5) 0%,rgb(13 12 10/0) 24%,rgb(13 12 10/0) 46%,rgb(13 12 10/.82) 100%)}
-.scene-voile{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(13 12 10/.78) 0%,rgb(13 12 10/.5) 38%,rgb(13 12 10/0) 68%),linear-gradient(0deg,rgb(13 12 10/.6) 0%,rgb(13 12 10/0) 45%)}
+/* Ombres limitées à ce qui en a besoin : un léger dégradé sous l'en-tête, et la colonne du texte (en bas sur écran vertical).
+   Le reste de la photo garde sa lumière. Les textes ont une ombre douce pour rester lisibles sur les parties claires. */
+.scene-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgb(13 12 10/.4) 0%,rgb(13 12 10/0) 20%)}
+.scene-voile{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(13 12 10/.74) 0%,rgb(13 12 10/.58) 32%,rgb(13 12 10/.24) 56%,rgb(13 12 10/0) 72%),linear-gradient(0deg,rgb(13 12 10/.55) 0%,rgb(13 12 10/0) 50%)}
+.scene .surtitre,.scene h1,.scene .tarif{text-shadow:0 1px 2px rgb(13 12 10/.3),0 2px 22px rgb(13 12 10/.45)}
 .scene-titre{padding:120px var(--gouttiere) clamp(56px,10vh,104px);max-width:1180px}
 .scene-titre h1{font-size:clamp(2.6rem,6.6vw,6.4rem);line-height:1;letter-spacing:-.035em;margin:18px 0 26px;max-width:15ch}
-@media(max-aspect-ratio:1/1){.scene-photo img{object-position:${CADRAGE_PORTRAIT} 50%}}
+@media(max-aspect-ratio:1/1){.scene-photo img{object-position:${CADRAGE_PORTRAIT} 50%}.scene-voile{background:linear-gradient(0deg,rgb(13 12 10/.88) 0%,rgb(13 12 10/.72) 42%,rgb(13 12 10/.5) 58%,rgb(13 12 10/0) 76%)}}
 
 /* Arrivée sur la page, une seule fois : six volets s'ouvrent sur la photo, puis le titre monte ligne par ligne.
    Avant le lancement, l'accueil reste caché derrière les volets. */

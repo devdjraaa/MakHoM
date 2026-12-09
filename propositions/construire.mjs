@@ -27,8 +27,10 @@ const tous = [...animes, ...simples];
 
 function ecrire(fichier, html, nom) {
   // Garde-fous : aucune ressource d'un autre site, aucune animation en boucle, un seul titre principal.
-  // (Le lien « canonical » n'est pas chargé : il donne l'adresse officielle de la page aux moteurs de recherche.)
-  if (/(src|href)="https?:\/\/(?!wa\.me)/.test(html.replace(/<link rel="canonical" href="[^"]*">/g, ''))) throw new Error(`${nom} : ressource externe`);
+  // Seuls comptent ce que la page charge (src, et href des <link>) ; les liens à cliquer (<a>) peuvent mener ailleurs.
+  // Le lien « canonical » n'est pas chargé : il donne l'adresse officielle de la page aux moteurs de recherche.
+  const charge = html.replace(/<link rel="canonical" href="[^"]*">/g, '');
+  if (/src="https?:\/\//.test(charge) || /<link[^>]+href="https?:\/\//.test(charge)) throw new Error(`${nom} : ressource externe`);
   if (/infinite/.test(html)) throw new Error(`${nom} : animation en boucle`);
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error(`${nom} : il faut un seul h1`);
   mkdirSync(dirname(fichier), { recursive: true });

@@ -1,6 +1,6 @@
 /* Morceaux de page communs aux propositions. Les faits viennent de donnees.mjs, rien n'est écrit en dur ailleurs. */
 import { existsSync, readFileSync } from 'node:fs';
-import { adresseSite, conditions, essentiel, faq, fcfa, lieu, logement, partage, pieces } from './donnees.mjs';
+import { adresseSite, conditions, credit, essentiel, faq, fcfa, lieu, logement, partage, pieces } from './donnees.mjs';
 
 const manifeste = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 'utf8'));
 // Chemin relatif vers public/assets, selon l'emplacement de la page construite :
@@ -186,7 +186,7 @@ export function piedDePage({ classe = 'pied' } = {}) {
     <p class="pied-note">${icone('lieu')}${notePrivee}</p>
   </div>
   <div class="pied-actions">${boutonReserver()}${boutonQuestion()}</div>
-  <p class="pied-bas">© 2026 ${logement.marque} · by Novafriq</p>
+  <p class="pied-bas">© 2026 ${logement.marque} · by <a href="${credit.adresse}" target="_blank" rel="noopener">${credit.nom}<span class="visuellement-cache"> (s’ouvre dans un nouvel onglet)</span></a></p>
 </footer>`;
 }
 
