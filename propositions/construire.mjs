@@ -2,7 +2,7 @@
  * Construit le site statique dans public/ :
  *   index.html                       la page d'accueil du site : la version retenue
  *   propositions/index.html          la page de choix des maquettes
- *   propositions/<id>/index.html     une page par maquette
+ *   propositions/<id>/index.html     une page par maquette (et propositions/transitions : les transitions d'accueil)
  * Toutes les pages partagent public/assets/ (photos, polices, scripts, styles).
  * Usage : node propositions/construire.mjs
  * Prérequis (une fois) : python propositions/outils/photos.py et node propositions/outils/preparer.mjs.
@@ -18,6 +18,7 @@ import carnet from './modeles/04-carnet.mjs';
 import pagne from './modeles/05-pagne.mjs';
 import simples from './modeles/simples.mjs';
 import retenue from './modeles/retenue.mjs';
+import transitions from './modeles/transitions.mjs';
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const SORTIE = join(PUBLIC, 'propositions');
@@ -40,7 +41,7 @@ ecrire(join(PUBLIC, 'index.html'), page({ ...retenue, maquette: false, corps: re
 
 // Maquettes, deux niveaux sous public/.
 cheminAssets('../../assets');
-[retenue, ...tous].forEach((m) => {
+[retenue, transitions, ...tous].forEach((m) => {
   const i = tous.indexOf(m);
   const html = page({ ...m, numero: String(i + 1).padStart(2, '0'), total: tous.length, corps: m.corps() });
   ecrire(join(SORTIE, m.id, 'index.html'), html, `propositions/${m.id}/index.html`);
@@ -94,8 +95,10 @@ figure{margin:0}.choix img{display:block;width:100%;aspect-ratio:16/10;object-fi
   <h1>${logement.type} à ${lieu.replace('Abomey-Calavi', '<span style="white-space:nowrap">Abomey-Calavi</span>')}</h1>
   <p class="intro">La version retenue est en tête. Dessous, les dix propositions de départ, construites sur le même contenu, tiré du contrat de location et des photos : cinq animées au défilement, cinq volontairement très simples.</p>
   <ul class="faits"><li>${prix} par jour</li><li>${logement.capacite} personnes au plus</li><li>Cour, jardin, 1 véhicule</li><li>Électricité selon compteur</li><li>Réservation par WhatsApp</li></ul>
-  <h2>Version retenue</h2><p class="sous">L’en-tête et l’accueil fixe de la proposition 01 « Visite », puis la proposition 05 « Pagne » avec la galerie courbe de la proposition 03. Photos entières, et en grand au clic.</p>
+  <h2>Version retenue</h2><p class="sous">L’en-tête et l’accueil fixe de la proposition 01 « Visite », ouvert par la transition « Volets », puis la proposition 05 « Pagne » avec la galerie courbe de la proposition 03. Une seule police, Geist. Photos entières, et en grand au clic.</p>
   <ol class="retenue">${carte(retenue, 0, 'Version retenue · 05 + 03')}</ol>
+  <h2>Transitions d’accueil</h2><p class="sous">${transitions.transitions.length} façons de faire apparaître l’accueil de la version retenue ; la 06 « Volets » est retenue. Une barre en bas de l’écran passe de l’une à l’autre et la rejoue.</p>
+  <ol class="retenue">${carte(transitions, 0, `À comparer · ${transitions.transitions.length} transitions`)}</ol>
   <h2>Propositions animées</h2><p class="sous">Défilement doux et effets pilotés par le défilement (scroll scrub).</p>
   <ol>${animes.map(carte).join('')}</ol>
   <h2>Modèles très simples</h2><p class="sous">Aucune animation, aucun effet : une page claire.</p>

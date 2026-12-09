@@ -2,6 +2,7 @@
  * Mouvement des propositions animées : GSAP + ScrollTrigger + Lenis, servis par le site.
  * - Mouvement réduit demandé : ni défilement doux ni animation, tout est visible.
  * - GSAP absent ou en erreur : la classe « anim » est retirée, la page reste entière et lisible.
+ * - Scripts arrivés après le délai de secours (2,5 s, voir partiels.mjs) : la page reste sans animation.
  * - Aucune animation en boucle : tout est lié au défilement ou joué une fois.
  */
 /** Fait apparaître des éléments une seule fois, à leur entrée dans l'écran. */
@@ -24,7 +25,10 @@ window.MakHomMouvement = function (init) {
   'use strict';
   var html = document.documentElement;
   var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduit || !window.gsap || !window.ScrollTrigger) {
+  // Scripts arrivés après le délai de secours de la page (connexion lente) : la page est déjà affichée
+  // sans animation ; on la laisse ainsi plutôt que d'animer une mise en page qui n'est plus prévue pour.
+  var tropTard = !html.classList.contains('anim');
+  if (reduit || tropTard || !window.gsap || !window.ScrollTrigger) {
     html.classList.remove('anim');
     return;
   }

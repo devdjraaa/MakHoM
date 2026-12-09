@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appartement meublé à Zopah, Abomey-Calavi · MakHom</title>
+<meta name="description" content="Six places, une cour, un jardin : appartement meublé à Zopah, Abomey-Calavi. 30 000 FCFA par jour, électricité selon compteur.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' anim');setTimeout(function(){if(!window.__mouvementPret)document.documentElement.classList.remove('anim')},2500)</script>
+<link rel="preload" href="../../assets/scripts/gsap.min.js" as="script">
+<link rel="preload" href="../../assets/scripts/ScrollTrigger.min.js" as="script">
+<link rel="preload" href="../../assets/scripts/lenis.min.js" as="script">
+<link rel="preload" href="../../assets/mouvement.js" as="script">
+<link rel="preload" href="../../assets/commun.js" as="script">
+<link rel="preload" href="../../assets/zoom.js" as="script">
+<link rel="preload" href="../../assets/polices/geist-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/polices/polices.css">
+<link rel="stylesheet" href="../../assets/commun.css">
+<style>
+:root{--fond:#fbf3e7;--surface:#fffaf2;--texte:#1d130e;--doux:#6a594b;--ligne:#e6d5bf;--accent:#1d130e;--accent-texte:#fbf3e7;--orange:#e2561d;--orange-fonce:#b9421a;--ocre:#e9a633;--rayon:16px}
+/* Une seule police partout (Geist, de commun.css), un seul style de titre : demi-gras, sans capitales forcées */
+h1,h2,h3,.resa-titre{font-weight:600;letter-spacing:-.025em}
+main .btn-secondaire{color:var(--texte);border-width:1.5px}
+
+/* En-tête et accueil : ceux de la proposition 01 « Visite », sombres */
+.tete,.scene{--fond:#0d0c0a;--surface:#171512;--texte:#f1ece3;--doux:#aaa398;--ligne:rgba(241,236,227,.14);--accent:#efe6d4;--accent-texte:#0d0c0a;--laiton:#cfae76;color:var(--texte)}
+.tete{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:32px;padding:14px var(--gouttiere);background:rgb(13 12 10/.92);border-bottom:1px solid var(--ligne);transition:background-color .3s ease,border-color .3s ease}
+/* Sur la photo : un simple dégradé, sans flou (son bord marquait la photo).
+   « border-box » : sinon le dégradé se répète dans la bordure du bas et y trace un trait sombre. */
+.anim .tete:not(.est-plein){background:linear-gradient(rgb(13 12 10/.7),rgb(13 12 10/0)) border-box;border-bottom-color:transparent}
+@supports(backdrop-filter:blur(1px)){.tete{background:rgb(13 12 10/.8);backdrop-filter:blur(14px)}}
+.anim .tete:not(.est-plein){backdrop-filter:none}
+.tete-marque{font-size:1.375rem;font-weight:600;letter-spacing:-.025em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.tete-nav{display:flex;gap:28px;font-size:.9375rem}
+.tete-nav a{color:rgb(241 236 227/.72);text-decoration:none;padding:12px 0;transition:color .2s}
+.tete-nav a:hover{color:var(--texte)}
+@media(max-width:980px){.tete-nav{display:none}}
+@media(max-width:420px){.tete-action{padding:0 1em;font-size:.9375rem}}
+
+.scene h1 em{font-style:normal;color:var(--laiton)}
+.surtitre{font-size:.8125rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--laiton)}
+.scene .btn-secondaire{color:var(--texte);border-width:1px;border-color:rgba(241,236,227,.4)}
+.tarif{font-size:1.0625rem;color:rgb(241 236 227/.88)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.scene-titre .actions{margin-top:30px}
+
+/* Accueil : la photo du séjour plein écran, fixe, sans défilement ni transition */
+.scene{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:100vh;min-height:100svh;overflow:hidden;background:#000}
+.scene-photo{position:absolute;inset:0;z-index:-2}
+.scene-photo img{width:100%;height:100%;object-fit:cover}
+.scene-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgb(13 12 10/.5) 0%,rgb(13 12 10/0) 24%,rgb(13 12 10/0) 46%,rgb(13 12 10/.82) 100%)}
+.scene-voile{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(13 12 10/.78) 0%,rgb(13 12 10/.5) 38%,rgb(13 12 10/0) 68%),linear-gradient(0deg,rgb(13 12 10/.6) 0%,rgb(13 12 10/0) 45%)}
+.scene-titre{padding:120px var(--gouttiere) clamp(56px,10vh,104px);max-width:1180px}
+.scene-titre h1{font-size:clamp(2.6rem,6.6vw,6.4rem);line-height:1;letter-spacing:-.035em;margin:18px 0 26px;max-width:15ch}
+@media(max-aspect-ratio:1/1){.scene-photo img{object-position:66% 50%}}
+
+/* Arrivée sur la page, une seule fois : six volets s'ouvrent sur la photo, puis le titre monte ligne par ligne.
+   Avant le lancement, l'accueil reste caché derrière les volets. */
+.anim .scene-photo,.anim .scene-titre,.anim .tete{visibility:hidden}
+.scene-titre{position:relative;z-index:1}
+.entree-volets{position:absolute;inset:0;z-index:0;display:none;grid-template-columns:repeat(6,1fr);pointer-events:none}
+.anim .entree-volets{display:grid}
+.entree-volets span{background:#0d0c0a;margin:0 -1px}
+/* Boutons animés par GSAP : une transition CSS sur transform les laisserait décalés. */
+.scene .actions .btn{transition-property:background-color,color,border-color,filter}
+/* Titre découpé en mots, chacun dans un masque, pour le faire monter ligne par ligne */
+.scene h1 .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .16em;margin:0 -.1em -.16em}
+.scene h1 .mi{display:inline-block}
+
+.chiffres{background:var(--orange);color:var(--texte)}
+.chiffres ul{max-width:var(--max);margin:0 auto;padding:clamp(48px,8vh,88px) var(--gouttiere);display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.chiffres strong{display:block;font-weight:600;font-size:clamp(2.6rem,5vw,4.4rem);line-height:1;letter-spacing:-.035em}
+.chiffres span{display:block;margin-top:10px;font-weight:600;max-width:18ch}
+@media(max-width:860px){.chiffres ul{grid-template-columns:1fr 1fr}}
+
+.zone{max-width:var(--max);margin:0 auto;padding:clamp(88px,14vh,152px) var(--gouttiere)}
+.zone-tete{display:grid;gap:14px;margin-bottom:clamp(40px,6vh,64px);max-width:880px}
+.zone-tete h2{font-size:clamp(2rem,4.8vw,4rem);line-height:1.02}
+.zone-tete p{font-size:1.25rem;color:var(--doux);max-width:48ch}
+
+.sombre{--fond:#1d130e;--texte:#fbf3e7;--doux:#cbb9a6;--ligne:rgba(251,243,231,.16);--accent:#e9a633;--accent-texte:#1d130e;background:var(--fond);color:var(--texte)}
+.sombre .zone-tete h2 span{color:var(--ocre)}
+
+/* La visite, sans animation : une grille de photos entières */
+.galerie-cadre{max-width:var(--max);margin:0 auto;padding:clamp(88px,14vh,152px) var(--gouttiere)}
+.galerie-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(32px,5vh,56px)}
+.galerie-tete h2{font-size:clamp(2rem,4.8vw,4rem);line-height:1.02}
+.galerie-aide{margin-top:12px;color:var(--doux);font-weight:600}
+.aide-tactile{display:none}
+@media(hover:none) and (pointer:coarse){.aide-souris{display:none}.aide-tactile{display:inline}}
+.galerie-compteur{display:none}
+.anneau{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px}
+@media(max-width:700px){.anneau{grid-template-columns:minmax(0,1fr)}}
+.vue-lien{border-radius:16px;overflow:hidden}
+.vue-lien img{width:100%;height:auto}
+.vue figcaption{display:grid;gap:6px;margin-top:16px}
+.vue-num{font-weight:600;color:var(--ocre);line-height:1;font-variant-numeric:tabular-nums}
+.vue-nom{font-weight:600;font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:1.1;letter-spacing:-.025em}
+.vue-texte{color:var(--doux);font-size:.9375rem;max-width:48ch}
+
+/* La visite animée : mur incurvé vu de l'intérieur, qui tourne pièce après pièce */
+.anim .galerie-cadre{position:relative;max-width:none;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr);padding:100px var(--gouttiere) 20px;overflow:hidden}
+.anim .galerie-tete{margin-bottom:0}
+.anim .galerie-tete h2{font-size:clamp(1.9rem,3.6vw,3.2rem)}
+.anim .galerie-compteur{display:block;font-weight:600;font-size:clamp(1.25rem,2.2vw,1.875rem);line-height:1;color:var(--ocre);font-variant-numeric:tabular-nums}
+.anim .galerie-scene{position:relative;perspective:var(--P,2400px);perspective-origin:50% 42%}
+.anim .anneau{--ratio:0.6648;display:block;position:absolute;left:50%;top:42%;width:var(--w,700px);height:calc(var(--w,700px)*var(--ratio));transform-style:preserve-3d;transform:translate(-50%,-50%) translateZ(var(--R,1200px)) rotateY(var(--rot,0deg))}
+/* L'anneau est placé devant les photos dans l'espace 3D : il laisse passer les clics jusqu'à elles. */
+.anim .anneau{pointer-events:none}
+.anim .vue{pointer-events:auto;position:absolute;inset:0;transform:rotateY(calc(var(--i)*-36deg)) translateZ(calc(var(--R,1200px)*-1));backface-visibility:hidden;will-change:opacity}
+.anim .vue figcaption{position:absolute;left:0;right:0;top:calc(100% + 18px);margin:0;opacity:0;transition:opacity .4s ease}
+.anim .vue.devant figcaption{opacity:1}
+
+.essentiel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.essentiel li{display:flex;gap:16px;padding:24px;border:1.5px solid var(--texte);border-radius:22px;background:var(--surface)}
+.essentiel .i{width:28px;height:28px;color:var(--orange-fonce)}
+.essentiel h3{font-size:1.0625rem;letter-spacing:-.01em;margin-bottom:4px}
+.essentiel p{color:var(--doux);font-size:.9375rem}
+@media(max-width:960px){.essentiel{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.essentiel{grid-template-columns:1fr}}
+
+.tarifs{display:grid;grid-template-columns:1fr minmax(0,500px);gap:clamp(40px,7vw,112px);align-items:start}
+.tarifs > *{min-width:0}
+.prix{font-weight:600;font-size:clamp(3rem,6.4vw,5.6rem);line-height:.95;letter-spacing:-.04em;margin:12px 0}
+.prix small{display:block;font-size:max(.3em,1rem);font-weight:500;letter-spacing:0;margin-top:12px}
+.tarif-points{display:grid;gap:12px;margin-top:32px}
+.tarif-points li{display:flex;gap:12px}
+.tarif-points .i{color:var(--ocre);margin-top:4px}
+.carte{--fond:#fffaf2;--texte:#1d130e;--doux:#6a594b;--ligne:#e6d5bf;--accent:#1d130e;--accent-texte:#fbf3e7;background:var(--fond);color:var(--texte);border-radius:28px;padding:clamp(24px,3vw,40px)}
+.resa-titre{font-size:1.75rem;line-height:1}
+@media(max-width:920px){.tarifs{grid-template-columns:1fr}}
+.conditions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.condition{padding:24px;border-radius:22px;background:var(--surface);border:1.5px solid var(--texte)}
+.condition h3{font-size:1.25rem;line-height:1.1;margin-bottom:14px}
+.condition ul{display:grid;gap:10px;padding:0;color:var(--doux);font-size:.9375rem}
+@media(max-width:1040px){.conditions{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.conditions{grid-template-columns:1fr}}
+.faq-liste summary{font-weight:600}
+.final{background:var(--ocre);color:#1d130e;text-align:center}
+.final .zone-tete{margin-inline:auto;justify-items:center}
+.final .actions{justify-content:center}
+.final .btn-secondaire{color:#1d130e}
+.pied{max-width:var(--max);margin:0 auto;padding:56px var(--gouttiere) 96px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+.pied-marque{font-weight:600;font-size:clamp(3rem,10vw,7.5rem);line-height:.95;letter-spacing:-.05em;margin-bottom:16px}
+.pied-haut p:not(.pied-marque){color:var(--doux)}
+.pied-note{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:.9375rem}
+.pied-actions{display:flex;flex-wrap:wrap;gap:12px}
+.pied-bas{grid-column:1/-1;color:var(--doux);font-size:.875rem}
+@media(max-width:760px){.pied{grid-template-columns:1fr}}
+
+/* ---------- Banc d'essai des transitions d'accueil ---------- */
+.maquette{display:none}
+/* L'accueil caché avant le lancement, les boutons sans transition CSS sur transform et le titre en mots masqués
+   viennent de la version retenue. Les volets n'y paraissent ici que pour la transition 06. */
+.anim .entree-volets{display:none}
+.anim.entree-6 .entree-volets{display:grid}
+.entree-lumiere{position:absolute;inset:0;z-index:-1;pointer-events:none;visibility:hidden;background:linear-gradient(105deg,rgb(255 236 200/0) 30%,rgb(255 236 200/.34) 50%,rgb(255 236 200/0) 70%);mix-blend-mode:screen}
+.entree-9 .surtitre::before{content:'';display:inline-block;width:56px;height:1px;margin-right:16px;vertical-align:middle;background:#cfae76;transform:scaleX(var(--trait,1));transform-origin:0 50%}
+.entree-marque{position:fixed;inset:0;z-index:65;display:none;place-content:center;justify-items:center;gap:18px;background:#0d0c0a;color:#f1ece3;text-align:center}
+.entree-10 .entree-marque{display:grid}
+.entree-marque-nom{font-weight:600;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;letter-spacing:-.04em}
+.entree-marque-trait{display:block;width:160px;height:1px;background:#cfae76;transform-origin:0 50%}
+.entree-marque-lieu{font:500 .75rem/1 'Geist',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#cfae76}
+
+.essai{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 20px);padding:5px;border-radius:999px;background:rgb(20 20 20/.88);backdrop-filter:blur(10px);color:#fff;font:500 .875rem/1 'Geist',system-ui,sans-serif;box-shadow:0 12px 32px -12px rgb(0 0 0/.55)}
+.essai button,.essai a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.essai button:hover,.essai a:hover{background:rgb(255 255 255/.12)}
+.essai button[data-essai="prec"],.essai button[data-essai="suiv"]{font-size:1.25rem;padding:0}
+.essai-etat{min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.essai-etat b{font-weight:600}
+.essai .essai-rejouer{background:#efe6d4;color:#0d0c0a;font-weight:600}
+.essai .essai-rejouer:hover{background:#fff}
+html:not(.anim) .essai{display:none}
+@media(max-width:520px){.essai-retour span{display:none}.essai{font-size:.8125rem}.essai .essai-rejouer{padding:0 10px}}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol><symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-bas" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-personnes" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-canape" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></symbol><symbol id="i-arbres" viewBox="0 0 24 24"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></symbol><symbol id="i-voiture" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></symbol><symbol id="i-menage" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol><symbol id="i-lieu" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-coche" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-agrandir" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol><symbol id="i-fermer" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-precedent" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-suivant" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol></svg>
+<div class="entree-marque" aria-hidden="true"><p class="entree-marque-nom">MakHom</p><span class="entree-marque-trait"></span><p class="entree-marque-lieu">Zopah · Abomey-Calavi</p></div>
+
+<header class="tete">
+  <a class="tete-marque" href="#accueil">MakHom</a>
+  <nav class="tete-nav" aria-label="Sections de la page">
+    <a href="#visite">Visite</a><a href="#essentiel">L’essentiel</a><a href="#reserver">Tarifs</a><a href="#conditions">Conditions</a><a href="#questions">Questions</a>
+  </nav>
+  <a class="btn btn-principal tete-action" href="#reserver">Réserver mes dates</a>
+</header>
+<main id="contenu">
+  <section class="scene" id="accueil" aria-label="Accueil" data-accueil>
+    <div class="scene-photo"><img src="../../assets/photos/sejour-1280.webp" srcset="../../assets/photos/sejour-640.webp 640w, ../../assets/photos/sejour-960.webp 960w, ../../assets/photos/sejour-1280.webp 1280w" sizes="100vw" width="1280" height="851" alt="Grand séjour lumineux : mur ardoise, deux fenêtres ouvertes sur la verdure, ventilateur de plafond, climatiseur et salon en rotin" fetchpriority="high" decoding="async"></div>
+    <div class="scene-voile" aria-hidden="true"></div>
+    <div class="entree-lumiere" aria-hidden="true"></div>
+    <div class="entree-volets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="scene-titre">
+      <p class="surtitre">Zopah · Abomey-Calavi</p>
+      <h1>Un appartement meublé, <em>ouvert sur la lumière.</em></h1>
+      <p class="tarif">30 000 FCFA par jour · jusqu’à 6 personnes · électricité selon compteur</p>
+      <div class="actions"><a class="btn btn-principal" href="#reserver">Réserver mes dates</a><a class="btn btn-secondaire" data-question href="https://wa.me/2290155510000?text=Bonjour%2C%20j%E2%80%99ai%20une%20question%20sur%20l%E2%80%99appartement%20de%20Zopah%2C%20Abomey-Calavi."><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Poser une question</a></div>
+    </div>
+  </section>
+
+  <section class="chiffres" aria-label="En bref">
+    <ul role="list">
+      <li data-reveal><strong>30 000</strong><span>FCFA par jour</span></li>
+      <li data-reveal><strong>6</strong><span>personnes au plus</span></li>
+      <li data-reveal><strong>1</strong><span>véhicule dans la cour</span></li>
+      <li data-reveal><strong>7&nbsp;j</strong><span>pour annuler gratuitement avant l’arrivée</span></li>
+    </ul>
+  </section>
+
+  <section class="galerie sombre" id="visite" aria-labelledby="t-visite">
+    <div class="galerie-cadre">
+      <div class="galerie-tete">
+        <div>
+          <h2 id="t-visite">La visite</h2>
+          <p class="galerie-aide"><span class="aide-souris">Cliquez sur une photo pour l’agrandir.</span><span class="aide-tactile">Touchez une photo pour l’agrandir.</span></p>
+        </div>
+        <p class="galerie-compteur" aria-hidden="true"><span data-compteur>01</span> / 06</p>
+      </div>
+      <div class="galerie-scene"><ol class="anneau" role="list"><li class="vue" style="--i:0">
+      <figure>
+        <a class="zoomable vue-lien" href="../../assets/photos/sejour-1280.webp" data-zoom="sejour" aria-haspopup="dialog"><span class="visuellement-cache">Agrandir la photo : </span><img src="../../assets/photos/sejour-1280.webp" srcset="../../assets/photos/sejour-640.webp 640w, ../../assets/photos/sejour-960.webp 960w, ../../assets/photos/sejour-1280.webp 1280w" sizes="(max-width: 700px) 84vw, 760px" width="1280" height="851" alt="Grand séjour lumineux : mur ardoise, deux fenêtres ouvertes sur la verdure, ventilateur de plafond, climatiseur et salon en rotin" loading="eager" decoding="async"><span class="loupe" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-agrandir"/></svg></span></a>
+        <figcaption><span class="vue-num">01</span><span class="vue-nom">Le séjour</span><span class="vue-texte">Deux grandes fenêtres sur la verdure, un mur ardoise, un ventilateur au plafond et la climatisation. La lumière entre de deux côtés.</span></figcaption>
+      </figure>
+    </li><li class="vue" style="--i:1">
+      <figure>
+        <a class="zoomable vue-lien" href="../../assets/photos/salon-1280.webp" data-zoom="salon" aria-haspopup="dialog"><span class="visuellement-cache">Agrandir la photo : </span><img src="../../assets/photos/salon-1280.webp" srcset="../../assets/photos/salon-640.webp 640w, ../../assets/photos/salon-960.webp 960w, ../../assets/photos/salon-1280.webp 1280w" sizes="(max-width: 700px) 84vw, 760px" width="1280" height="851" alt="Deux fauteuils et un canapé en rotin tressé, coussins en pagne orange et rouge, table basse en rotin, climatiseur au mur" loading="eager" decoding="async"><span class="loupe" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-agrandir"/></svg></span></a>
+        <figcaption><span class="vue-num">02</span><span class="vue-nom">Le coin salon</span><span class="vue-texte">Fauteuils et canapé en rotin tressé, coussins en pagne, table basse assortie. La fenêtre donne sur les toits.</span></figcaption>
+      </figure>
+    </li><li class="vue" style="--i:2">
+      <figure>
+        <a class="zoomable vue-lien" href="../../assets/photos/salle-a-manger-1280.webp" data-zoom="salle-a-manger" aria-haspopup="dialog"><span class="visuellement-cache">Agrandir la photo : </span><img src="../../assets/photos/salle-a-manger-1280.webp" srcset="../../assets/photos/salle-a-manger-640.webp 640w, ../../assets/photos/salle-a-manger-960.webp 960w, ../../assets/photos/salle-a-manger-1280.webp 1280w" sizes="(max-width: 700px) 84vw, 760px" width="1280" height="851" alt="Table en bois massif à plateau blanc entourée de six chaises, desserte en laiton, passe-plat ouvert sur la cuisine" loading="eager" decoding="async"><span class="loupe" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-agrandir"/></svg></span></a>
+        <figcaption><span class="vue-num">03</span><span class="vue-nom">Le coin repas</span><span class="vue-texte">Une table de six couverts en bois massif, une desserte en laiton et un passe-plat ouvert sur la cuisine.</span></figcaption>
+      </figure>
+    </li><li class="vue" style="--i:3">
+      <figure>
+        <a class="zoomable vue-lien" href="../../assets/photos/cuisine-1280.webp" data-zoom="cuisine" aria-haspopup="dialog"><span class="visuellement-cache">Agrandir la photo : </span><img src="../../assets/photos/cuisine-1280.webp" srcset="../../assets/photos/cuisine-640.webp 640w, ../../assets/photos/cuisine-960.webp 960w, ../../assets/photos/cuisine-1280.webp 1280w" sizes="(max-width: 700px) 84vw, 760px" width="1280" height="851" alt="Cuisine aux murs carrelés de blanc, évier inox, placards en bois, sol en carreaux gris, passe-plat vers le coin repas" loading="eager" decoding="async"><span class="loupe" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-agrandir"/></svg></span></a>
+        <figcaption><span class="vue-num">04</span><span class="vue-nom">La cuisine</span><span class="vue-texte">Plan de travail carrelé, évier inox, placards en bois. Le passe-plat la relie au coin repas.</span></figcaption>
+      </figure>
+    </li><li class="vue" style="--i:4">
+      <figure>
+        <a class="zoomable vue-lien" href="../../assets/photos/chambre-1280.webp" data-zoom="chambre" aria-haspopup="dialog"><span class="visuellement-cache">Agrandir la photo : </span><img src="../../assets/photos/chambre-1280.webp" srcset="../../assets/photos/chambre-640.webp 640w, ../../assets/photos/chambre-960.webp 960w, ../../assets/photos/chambre-1280.webp 1280w" sizes="(max-width: 700px) 84vw, 760px" width="1280" height="850" alt="Chambre avec lit double en bois et draps gris, fenêtres sur les palmiers, porte ouverte sur une salle d’eau" loading="eager" decoding="async"><span class="loupe" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-agrandir"/></svg></span></a>
+        <figcaption><span class="vue-num">05</span><span class="vue-nom">La chambre</span><span class="vue-texte">Un lit double en bois, des fenêtres sur les palmiers, et une porte qui ouvre sur sa salle d’eau.</span></figcaption>
+      </figure>
+    </li><li class="vue" style="--i:5">
+      <figure>
+        <a class="zoomable vue-lien" href="../../assets/photos/salle-de-bain-1280.webp" data-zoom="salle-de-bain" aria-haspopup="dialog"><span class="visuellement-cache">Agrandir la photo : </span><img src="../../assets/photos/salle-de-bain-1280.webp" srcset="../../assets/photos/salle-de-bain-640.webp 640w, ../../assets/photos/salle-de-bain-960.webp 960w, ../../assets/photos/salle-de-bain-1280.webp 1280w" sizes="(max-width: 700px) 84vw, 760px" width="1280" height="838" alt="Salle de bain au carrelage effet marbre avec baignoire, douchette, lavabo sur colonne, miroir et fenêtre" loading="eager" decoding="async"><span class="loupe" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-agrandir"/></svg></span></a>
+        <figcaption><span class="vue-num">06</span><span class="vue-nom">La salle de bain</span><span class="vue-texte">Baignoire avec douchette, lavabo sur colonne, carrelage effet marbre et une fenêtre pour la lumière du jour.</span></figcaption>
+      </figure>
+    </li></ol></div>
+    </div>
+  </section>
+
+  <section class="zone" id="essentiel" aria-labelledby="t-essentiel">
+    <div class="zone-tete" data-reveal><h2 id="t-essentiel">L’essentiel</h2><p>Ce qui est compris, et ce qui est en option.</p></div>
+    <div data-reveal><ul class="essentiel" role="list"><li><svg class="i" aria-hidden="true"><use href="#i-personnes"/></svg><div><h3>Jusqu’à 6 personnes</h3><p>Capacité maximale du logement.</p></div></li><li><svg class="i" aria-hidden="true"><use href="#i-canape"/></svg><div><h3>Entièrement meublé</h3><p>Meubles, équipements et accessoires présents dans les lieux.</p></div></li><li><svg class="i" aria-hidden="true"><use href="#i-arbres"/></svg><div><h3>Cour et jardin</h3><p>À votre disposition pendant le séjour.</p></div></li><li><svg class="i" aria-hidden="true"><use href="#i-voiture"/></svg><div><h3>Stationnement pour 1 véhicule</h3><p>Dans la cour, pendant tout le séjour.</p></div></li><li><svg class="i" aria-hidden="true"><use href="#i-wifi"/></svg><div><h3>Wi-Fi en option</h3><p>5 000 FCFA par semaine.</p></div></li><li><svg class="i" aria-hidden="true"><use href="#i-menage"/></svg><div><h3>Ménage de sortie en option</h3><p>5 000 FCFA, assuré par le concierge.</p></div></li></ul></div>
+  </section>
+
+  <section class="sombre" id="reserver" aria-labelledby="t-reserver">
+    <div class="zone">
+      <div class="tarifs">
+        <div data-reveal>
+          <div class="zone-tete"><h2 id="t-reserver">Tarifs <span>et réservation</span></h2></div>
+          <p class="prix">30 000<small>FCFA par jour, 6 personnes au plus</small></p>
+          <ul class="tarif-points" role="list"><li><svg class="i" aria-hidden="true"><use href="#i-coche"/></svg><span>Acompte d’un tiers à la réservation, solde à la remise des clés.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-coche"/></svg><span>Électricité en plus, selon le relevé du compteur.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-coche"/></svg><span>Wi-Fi en option : 5 000 FCFA par semaine.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-coche"/></svg><span>Ménage de sortie en option : 5 000 FCFA.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-coche"/></svg><span>Annulation gratuite jusqu’à 7 jours avant l’arrivée.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-coche"/></svg><span>Paiement par virement bancaire ou Mobile Money (MoMo).</span></li></ul>
+        </div>
+        <div class="carte" data-reveal><form class="resa" data-resa action="https://wa.me/2290155510000" method="get" target="_blank" aria-labelledby="resa-titre">
+  <h3 class="resa-titre" id="resa-titre">Vos dates</h3>
+  <input type="hidden" name="text" value="Bonjour, je souhaite réserver l’appartement de Zopah, Abomey-Calavi. Mes dates : ">
+  <div class="resa-champs">
+    <label class="resa-champ">Arrivée<input type="date" data-champ="arrivee" required></label>
+    <label class="resa-champ">Départ<input type="date" data-champ="depart" required></label>
+    <label class="resa-champ resa-champ--large">Personnes (6 au plus)<select data-champ="personnes"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+  </div>
+  <fieldset class="resa-options">
+    <legend>Options</legend>
+    <label class="resa-option"><input type="checkbox" data-champ="wifi"><span>Wi-Fi<small>5 000 FCFA / semaine</small></span></label>
+    <label class="resa-option"><input type="checkbox" data-champ="menage"><span>Ménage de sortie<small>5 000 FCFA</small></span></label>
+  </fieldset>
+  <div class="resa-recap" data-recap aria-live="polite"><p class="resa-attente">Choisissez vos dates : le montant s’affiche ici, acompte compris.</p></div>
+  <p class="resa-erreur" data-erreur role="alert"></p>
+  <button type="submit" class="btn btn-principal"><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Réserver mes dates</button>
+  <p class="resa-note">La demande s’ouvre dans WhatsApp, prête à envoyer. L’hôte confirme la disponibilité. Montant indicatif, hors électricité.</p>
+</form></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zone" id="conditions" aria-labelledby="t-conditions">
+    <div class="zone-tete" data-reveal><h2 id="t-conditions">Conditions</h2><p>Les règles du contrat, dites simplement.</p></div>
+    <div data-reveal><div class="conditions"><div class="condition"><h3>Réserver et payer</h3><ul role="list"><li>À la réservation, un acompte d’un tiers (1/3) du montant de la location.</li><li>Le solde au plus tard à la remise des clés.</li><li>Par virement bancaire ou Mobile Money (MoMo). Chaque paiement donne lieu à une preuve.</li></ul></div><div class="condition"><h3>Annuler</h3><ul role="list"><li>Gratuit jusqu’à 7 jours avant l’arrivée : les sommes versées sont remboursées par le même moyen de paiement.</li><li>À moins de 7 jours, prenez contact : les conséquences se décident ensemble.</li></ul></div><div class="condition"><h3>Pendant le séjour</h3><ul role="list"><li>6 personnes au plus, déclarées à la réservation.</li><li>Fêtes et événements seulement avec l’accord préalable de la propriétaire.</li><li>Ni sous-location ni cession du logement.</li><li>Une prolongation se demande à l’avance et peut être facturée en plus.</li></ul></div><div class="condition"><h3>Électricité et départ</h3><ul role="list"><li>L’électricité est à la charge du locataire : relevé du compteur à la remise des clés, puis au départ, au tarif du fournisseur.</li><li>État des lieux à l’arrivée et au départ ; les dégradations peuvent être facturées sur justificatifs.</li><li>Heures d’arrivée et de départ convenues avec vous à la réservation.</li></ul></div></div></div>
+  </section>
+
+  <section class="zone" id="questions" aria-labelledby="t-questions">
+    <div class="zone-tete" data-reveal><h2 id="t-questions">Questions</h2></div>
+    <div data-reveal><div class="faq-liste"><details><summary>Que comprend le prix de 30 000 FCFA par jour ?</summary><p>La location du logement meublé pour 6 personnes au plus, avec la cour, le jardin et une place de stationnement. L’électricité est en plus, selon le compteur. Le Wi-Fi et le ménage de sortie sont en option.</p></details><details><summary>Comment réserver ?</summary><p>Choisissez vos dates dans le formulaire et envoyez la demande sur WhatsApp. L’hôte vous confirme la disponibilité. À la réservation, vous versez un acompte d’un tiers du montant de la location.</p></details><details><summary>Comment payer ?</summary><p>Par virement bancaire ou Mobile Money (MoMo). L’acompte à la réservation, le solde au plus tard à la remise des clés.</p></details><details><summary>Puis-je annuler ?</summary><p>Oui, gratuitement jusqu’à 7 jours avant l’arrivée : vous êtes remboursé par le même moyen de paiement. À moins de 7 jours, contactez l’hôte pour en parler.</p></details><details><summary>Comment l’électricité est-elle comptée ?</summary><p>Le compteur est relevé avec vous à la remise des clés, puis au départ. La différence est facturée au tarif du fournisseur d’électricité.</p></details><details><summary>Peut-on venir en voiture ?</summary><p>Oui : 1 véhicule peut stationner dans la cour pendant le séjour.</p></details><details><summary>À quelle heure arriver et partir ?</summary><p>Les heures d’arrivée et de départ, et la remise des clés, se fixent avec vous au moment de la réservation.</p></details></div></div>
+  </section>
+
+  <section class="final" aria-labelledby="t-final">
+    <div class="zone"><div class="zone-tete" data-reveal><h2 id="t-final">Vos dates, en un message.</h2><p style="color:#3d2c20">Zopah, Abomey-Calavi · 30 000 FCFA par jour</p><div class="actions"><a class="btn btn-principal" href="#reserver">Réserver mes dates</a><a class="btn btn-secondaire" data-question href="https://wa.me/2290155510000?text=Bonjour%2C%20j%E2%80%99ai%20une%20question%20sur%20l%E2%80%99appartement%20de%20Zopah%2C%20Abomey-Calavi."><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Poser une question</a></div></div></div>
+  </section>
+</main>
+<footer class="pied">
+  <div class="pied-haut">
+    <p class="pied-marque">MakHom</p>
+    <p>Appartement meublé · Zopah, Abomey-Calavi, Bénin</p>
+    <p class="pied-note"><svg class="i" aria-hidden="true"><use href="#i-lieu"/></svg>Adresse exacte transmise à la confirmation de la réservation.</p>
+  </div>
+  <div class="pied-actions"><a class="btn btn-principal" href="#reserver">Réserver mes dates</a><a class="btn btn-secondaire" data-question href="https://wa.me/2290155510000?text=Bonjour%2C%20j%E2%80%99ai%20une%20question%20sur%20l%E2%80%99appartement%20de%20Zopah%2C%20Abomey-Calavi."><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Poser une question</a></div>
+  <p class="pied-bas">© 2026 MakHom</p>
+</footer>
+<script type="application/json" id="galerie">[{"nom":"sejour","src":"../../assets/photos/sejour-1280.webp","srcset":"../../assets/photos/sejour-640.webp 640w, ../../assets/photos/sejour-960.webp 960w, ../../assets/photos/sejour-1280.webp 1280w","largeur":1280,"hauteur":851,"alt":"Grand séjour lumineux : mur ardoise, deux fenêtres ouvertes sur la verdure, ventilateur de plafond, climatiseur et salon en rotin","titre":"Le séjour","texte":"Deux grandes fenêtres sur la verdure, un mur ardoise, un ventilateur au plafond et la climatisation. La lumière entre de deux côtés."},{"nom":"salon","src":"../../assets/photos/salon-1280.webp","srcset":"../../assets/photos/salon-640.webp 640w, ../../assets/photos/salon-960.webp 960w, ../../assets/photos/salon-1280.webp 1280w","largeur":1280,"hauteur":851,"alt":"Deux fauteuils et un canapé en rotin tressé, coussins en pagne orange et rouge, table basse en rotin, climatiseur au mur","titre":"Le coin salon","texte":"Fauteuils et canapé en rotin tressé, coussins en pagne, table basse assortie. La fenêtre donne sur les toits."},{"nom":"salle-a-manger","src":"../../assets/photos/salle-a-manger-1280.webp","srcset":"../../assets/photos/salle-a-manger-640.webp 640w, ../../assets/photos/salle-a-manger-960.webp 960w, ../../assets/photos/salle-a-manger-1280.webp 1280w","largeur":1280,"hauteur":851,"alt":"Table en bois massif à plateau blanc entourée de six chaises, desserte en laiton, passe-plat ouvert sur la cuisine","titre":"Le coin repas","texte":"Une table de six couverts en bois massif, une desserte en laiton et un passe-plat ouvert sur la cuisine."},{"nom":"cuisine","src":"../../assets/photos/cuisine-1280.webp","srcset":"../../assets/photos/cuisine-640.webp 640w, ../../assets/photos/cuisine-960.webp 960w, ../../assets/photos/cuisine-1280.webp 1280w","largeur":1280,"hauteur":851,"alt":"Cuisine aux murs carrelés de blanc, évier inox, placards en bois, sol en carreaux gris, passe-plat vers le coin repas","titre":"La cuisine","texte":"Plan de travail carrelé, évier inox, placards en bois. Le passe-plat la relie au coin repas."},{"nom":"chambre","src":"../../assets/photos/chambre-1280.webp","srcset":"../../assets/photos/chambre-640.webp 640w, ../../assets/photos/chambre-960.webp 960w, ../../assets/photos/chambre-1280.webp 1280w","largeur":1280,"hauteur":850,"alt":"Chambre avec lit double en bois et draps gris, fenêtres sur les palmiers, porte ouverte sur une salle d’eau","titre":"La chambre","texte":"Un lit double en bois, des fenêtres sur les palmiers, et une porte qui ouvre sur sa salle d’eau."},{"nom":"salle-de-bain","src":"../../assets/photos/salle-de-bain-1280.webp","srcset":"../../assets/photos/salle-de-bain-640.webp 640w, ../../assets/photos/salle-de-bain-960.webp 960w, ../../assets/photos/salle-de-bain-1280.webp 1280w","largeur":1280,"hauteur":838,"alt":"Salle de bain au carrelage effet marbre avec baignoire, douchette, lavabo sur colonne, miroir et fenêtre","titre":"La salle de bain","texte":"Baignoire avec douchette, lavabo sur colonne, carrelage effet marbre et une fenêtre pour la lumière du jour."}]</script>
+
+<div class="essai" role="region" aria-label="Choix de la transition d’accueil">
+  <a class="essai-retour" href="../index.html" aria-label="Retour aux propositions">←<span>&nbsp;Propositions</span></a>
+  <button type="button" data-essai="prec" aria-label="Transition précédente">‹</button>
+  <p class="essai-etat" aria-live="polite"><span data-essai-num>01</span>/10 · <b data-essai-nom>Fondu lent</b></p>
+  <button type="button" data-essai="suiv" aria-label="Transition suivante">›</button>
+  <button type="button" class="essai-rejouer" data-essai="rejouer">Rejouer</button>
+</div>
+<a class="flottant" data-question href="https://wa.me/2290155510000?text=Bonjour%2C%20j%E2%80%99ai%20une%20question%20sur%20l%E2%80%99appartement%20de%20Zopah%2C%20Abomey-Calavi."><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Poser une question</a>
+<a class="maquette" href="../index.html" aria-label="Retour aux propositions (Transitions)">← <b>Transitions</b></a>
+<script type="application/json" id="donnees">{"prixJour":30000,"wifiSemaine":5000,"menage":5000,"capacite":6,"whatsapp":"2290155510000","lieu":"Zopah, Abomey-Calavi"}</script>
+<script src="../../assets/scripts/gsap.min.js" defer></script>
+<script src="../../assets/scripts/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/scripts/lenis.min.js" defer></script>
+<script src="../../assets/mouvement.js" defer></script>
+<script src="../../assets/commun.js" defer></script>
+<script src="../../assets/zoom.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded',function(){if(window.MakHomMouvement)window.MakHomMouvement(function(gsap,ScrollTrigger,lenis){
+// L'en-tête est en dégradé en haut de page, sur la photo ; il devient plein dès qu'on défile,
+// pour que le titre ne passe pas sous des liens transparents.
+// (Un ScrollTrigger « end:'max' » le rendait de nouveau transparent tout en bas de la page.)
+var bandeau=document.querySelector('.tete');
+function bandeauPlein(){bandeau.classList.toggle('est-plein',window.scrollY>40)}
+window.addEventListener('scroll',bandeauPlein,{passive:true});bandeauPlein();
+/* Galerie courbe : les photos gardent leur format, la carte prend la hauteur de la plus haute. */
+var anneau=document.querySelector('.anneau'),scene=document.querySelector('.galerie-scene'),vues=gsap.utils.toArray('.vue'),compteur=document.querySelector('[data-compteur]');
+var legendes=vues.map(function(v){return v.querySelector('figcaption')});
+var n=vues.length,PAS=36,etat={rot:0},RATIO=0.6648;
+function mesurer(){
+  var l=window.innerWidth,H=scene.clientHeight;
+  var w=Math.min(l*(l<700?.84:.52),760);
+  anneau.style.setProperty('--w',w+'px');
+  var cap=0;legendes.forEach(function(f){cap=Math.max(cap,f.offsetHeight)});
+  var maxi=(H-cap-18-16)/RATIO;
+  if(w>maxi){w=Math.max(160,maxi);anneau.style.setProperty('--w',w+'px');}
+  // Photo et légende centrées ensemble dans la hauteur disponible.
+  var h=w*RATIO,cy=Math.max(8,(H-(h+18+cap))/2)+h/2;
+  anneau.style.top=cy+'px';scene.style.perspectiveOrigin='50% '+cy+'px';
+  var R=1.06*w/(2*Math.sin(PAS/2*Math.PI/180));
+  anneau.style.setProperty('--R',R+'px');scene.style.setProperty('--P',(R*1.9)+'px');
+}
+function rendre(){anneau.style.setProperty('--rot',etat.rot+'deg');var k=Math.max(0,Math.min(n-1,Math.round(etat.rot/PAS)));
+  vues.forEach(function(c,i){var a=Math.abs(etat.rot-i*PAS);c.style.opacity=a>80?0:Math.max(0,1-a/120);c.style.visibility=a>80?'hidden':'visible';c.classList.toggle('devant',a<9)});
+  compteur.textContent=String(k+1).padStart(2,'0');}
+mesurer();rendre();
+ScrollTrigger.addEventListener('refreshInit',mesurer);
+// Une rotation par pièce, puis une pause : chaque photo reste de face un instant.
+var tour=gsap.timeline({scrollTrigger:{trigger:'.galerie-cadre',start:'top top',end:function(){return '+='+window.innerHeight*(n-1)*.9},pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+tour.addLabel('vue0',.12).to({},{duration:.25});
+for(var j=1;j<n;j++){tour.to(etat,{rot:j*PAS,duration:1,ease:'power1.inOut',onUpdate:rendre}).addLabel('vue'+j,'+=.225').to({},{duration:.45});}
+// Au clavier, la photo qui reçoit le focus vient de face.
+vues.forEach(function(v,i){var lien=v.querySelector('a');lien.addEventListener('focus',function(){
+  try{if(!lien.matches(':focus-visible'))return}catch(e){}
+  var st=tour.scrollTrigger,y=st.start+(tour.labels['vue'+i]/tour.duration())*(st.end-st.start);
+  if(lenis)lenis.scrollTo(y,{duration:.8});else window.scrollTo(0,y);});});
+MakHomReveler('[data-reveal]');
+
+/* ---------- Transitions d'accueil ---------- */
+(function(){
+var html=document.documentElement,accueil=document.querySelector('.scene'),cadre=accueil.querySelector('.scene-photo'),image=cadre.querySelector('img'),voile=accueil.querySelector('.scene-voile'),lumiere=accueil.querySelector('.entree-lumiere'),volets=gsap.utils.toArray('.entree-volets span');
+var titre=accueil.querySelector('.scene-titre'),sur=titre.querySelector('.surtitre'),h1=titre.querySelector('h1'),tarif=titre.querySelector('.tarif'),actions=titre.querySelector('.actions'),tete=document.querySelector('.tete');
+var marque=document.querySelector('.entree-marque'),marqueNom=marque.querySelector('.entree-marque-nom'),marqueTrait=marque.querySelector('.entree-marque-trait'),marqueLieu=marque.querySelector('.entree-marque-lieu');
+var NOMS=["Fondu lent","Lumière du jour","Mise au point","Rideau","Ouverture","Volets","Travelling","Typographie d’abord","Trait d’or","Signature"];
+
+/* Le titre est découpé une fois en mots masqués ; le lecteur d'écran lit le titre entier. */
+function decouper(el){
+  el.setAttribute('aria-label',el.textContent.split(' ').filter(Boolean).join(' '));
+  (function parcourir(noeud){
+    Array.prototype.slice.call(noeud.childNodes).forEach(function(n){
+      if(n.nodeType===1){parcourir(n);return}
+      if(n.nodeType!==3)return;
+      var frag=document.createDocumentFragment();
+      n.textContent.split(' ').forEach(function(mot,i){
+        if(i>0)frag.appendChild(document.createTextNode(' '));
+        if(!mot)return;
+        var m=document.createElement('span'),mi=document.createElement('span');
+        m.className='m';m.setAttribute('aria-hidden','true');mi.className='mi';mi.textContent=mot;m.appendChild(mi);frag.appendChild(m);
+      });
+      noeud.replaceChild(frag,n);
+    });
+  })(el);
+}
+decouper(h1);
+function mots(filtre){return Array.prototype.filter.call(h1.querySelectorAll('.mi'),filtre||function(){return true})}
+/* Les mots regroupés par ligne affichée, pour faire monter le titre ligne après ligne. */
+function lignes(){var groupes=[],haut=null;Array.prototype.forEach.call(h1.querySelectorAll('.m'),function(m){var t=Math.round(m.getBoundingClientRect().top);if(haut===null||Math.abs(t-haut)>4){groupes.push([]);haut=t}groupes[groupes.length-1].push(m.firstChild)});return groupes}
+function monterLignes(tl,t,pas){lignes().forEach(function(g,i){tl.from(g,{yPercent:115,duration:1.05,ease:'power4.out'},t+i*(pas||.12))})}
+function finTexte(tl,t){
+  tl.from(tarif,{autoAlpha:0,y:16,duration:.9,ease:'power3.out'},t)
+    .from(actions.children,{autoAlpha:0,y:16,duration:.9,ease:'power3.out',stagger:.08},t+.1)
+    .from(tete,{autoAlpha:0,y:-12,duration:.8,ease:'power2.out'},t+.25);
+}
+
+var V=[
+  function(tl){ /* 1. Fondu lent */
+    tl.from(image,{autoAlpha:0,scale:1.12,duration:2.6,ease:'power2.out'},0)
+      .from(voile,{autoAlpha:0,duration:1.6,ease:'power1.out'},.3)
+      .from([sur,h1],{autoAlpha:0,y:28,duration:1.2,ease:'power3.out',stagger:.14},1);
+    finTexte(tl,1.35);
+  },
+  function(tl){ /* 2. Lumière du jour */
+    tl.fromTo(image,{filter:'brightness(.18) saturate(.5)'},{filter:'brightness(1) saturate(1)',duration:2.4,ease:'power2.inOut',clearProps:'filter'},0)
+      .fromTo(lumiere,{xPercent:-100,autoAlpha:1},{xPercent:100,duration:2.2,ease:'power2.inOut'},.5)
+      .set(lumiere,{autoAlpha:0})
+      .from(voile,{autoAlpha:0,duration:1.4},.6)
+      .from(sur,{autoAlpha:0,y:14,duration:.9,ease:'power3.out'},1)
+      .from(mots(function(m){return !m.closest('em')}),{yPercent:115,duration:1,ease:'power4.out',stagger:.06},1.1)
+      .fromTo(mots(function(m){return m.closest('em')}),{autoAlpha:0,textShadow:'0 0 28px rgba(207,174,118,.9)'},{autoAlpha:1,textShadow:'0 0 0px rgba(207,174,118,0)',duration:1.5,ease:'power2.out',stagger:.08,clearProps:'textShadow'},1.5);
+    finTexte(tl,2);
+  },
+  function(tl){ /* 3. Mise au point */
+    tl.fromTo(image,{filter:'blur(18px) brightness(1.15)',scale:1.1},{filter:'blur(0px) brightness(1)',scale:1,duration:1.9,ease:'power2.out',clearProps:'filter'},0)
+      .from(voile,{autoAlpha:0,duration:1.2},.4)
+      .from(sur,{autoAlpha:0,filter:'blur(6px)',duration:1,ease:'power2.out',clearProps:'filter'},.8)
+      .from(mots(),{autoAlpha:0,filter:'blur(10px)',duration:1.1,ease:'power2.out',stagger:.06,clearProps:'filter'},.95);
+    finTexte(tl,1.6);
+  },
+  function(tl){ /* 4. Rideau */
+    tl.fromTo(cadre,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.5,ease:'power4.inOut',clearProps:'clipPath'},0)
+      .from(image,{scale:1.3,duration:2.2,ease:'power3.out'},0)
+      .from(voile,{autoAlpha:0,duration:1},.9)
+      .from(sur,{autoAlpha:0,y:14,duration:.8,ease:'power3.out'},1.1);
+    monterLignes(tl,1.2);
+    finTexte(tl,1.7);
+  },
+  function(tl){ /* 5. Ouverture */
+    tl.from(cadre,{autoAlpha:0,duration:.5,ease:'power1.out'},0)
+      .fromTo(cadre,{clipPath:'inset(24% 30% 24% 30% round 20px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:1.7,ease:'expo.inOut',clearProps:'clipPath'},.35)
+      .from(image,{scale:1.25,duration:2.2,ease:'power3.inOut'},.2)
+      .from(voile,{autoAlpha:0,duration:1},1.4)
+      .from(sur,{autoAlpha:0,y:14,duration:.8,ease:'power3.out'},1.6);
+    monterLignes(tl,1.7);
+    finTexte(tl,2.2);
+  },
+  function(tl){ /* 6. Volets */
+    tl.from(image,{scale:1.15,duration:2.4,ease:'power3.out'},0)
+      .to(volets,{scaleY:0,duration:1.1,ease:'power4.inOut',stagger:{each:.08,from:'center'},transformOrigin:function(i){return i%2?'50% 100%':'50% 0%'}},.25)
+      .from(voile,{autoAlpha:0,duration:1},.9)
+      .from(sur,{autoAlpha:0,y:14,duration:.8,ease:'power3.out'},1.2);
+    monterLignes(tl,1.3);
+    finTexte(tl,1.8);
+  },
+  function(tl){ /* 7. Travelling */
+    var blocs=[sur,h1,tarif,actions];
+    tl.from(image,{autoAlpha:0,duration:.9,ease:'power1.out'},0)
+      .fromTo(image,{scale:1.18,xPercent:-6},{scale:1,xPercent:0,duration:3,ease:'power2.out'},0)
+      .from(voile,{autoAlpha:0,duration:1.2},.3)
+      .fromTo(blocs,{clipPath:'inset(-20% 100% -20% 0%)'},{clipPath:'inset(-20% -5% -20% 0%)',duration:1.2,ease:'power3.inOut',stagger:.15,clearProps:'clipPath'},.8)
+      .from(blocs,{x:-24,duration:1.4,ease:'power3.out',stagger:.15},.8)
+      .from(tete,{autoAlpha:0,y:-12,duration:.8,ease:'power2.out'},1.6);
+  },
+  function(tl){ /* 8. Typographie d'abord */
+    tl.from(sur,{autoAlpha:0,letterSpacing:'8px',duration:1.4,ease:'power3.out'},0);
+    monterLignes(tl,.35,.16);
+    tl.from(image,{autoAlpha:0,scale:1.06,duration:2,ease:'power2.inOut'},1.2)
+      .from(voile,{autoAlpha:0,duration:1.6},1.2);
+    finTexte(tl,1.9);
+  },
+  function(tl){ /* 9. Trait d'or */
+    tl.fromTo(sur,{'--trait':0},{'--trait':1,duration:1.1,ease:'power3.inOut'},.2)
+      .from(sur,{color:'rgba(207,174,118,0)',duration:.8,ease:'power1.out'},1.1);
+    monterLignes(tl,1.3);
+    tl.from(image,{autoAlpha:0,duration:2,ease:'power2.inOut'},1.5)
+      .from(image,{scale:1.08,duration:2.6,ease:'power2.out'},1.5)
+      .from(voile,{autoAlpha:0,duration:1.6},1.5);
+    finTexte(tl,2);
+  },
+  function(tl){ /* 10. Signature */
+    tl.from(marqueNom,{autoAlpha:0,y:20,duration:.9,ease:'power3.out'},.1)
+      .from(marqueLieu,{autoAlpha:0,duration:.7},.4)
+      .fromTo(marqueTrait,{scaleX:0},{scaleX:1,duration:1.1,ease:'power2.inOut'},.4)
+      .to(marque,{yPercent:-100,duration:1.1,ease:'power4.inOut'},1.75)
+      .set(marque,{display:'none'})
+      .from(image,{scale:1.18,duration:2,ease:'power3.out'},1.85)
+      .from(sur,{autoAlpha:0,y:14,duration:.8,ease:'power3.out'},2.3);
+    monterLignes(tl,2.35);
+    finTexte(tl,2.8);
+  }
+];
+
+var ctx=null,courant=0,num=document.querySelector('[data-essai-num]'),nom=document.querySelector('[data-essai-nom]');
+function jouer(n){
+  if(ctx)ctx.revert();
+  courant=(n+V.length)%V.length;
+  for(var k=1;k<=V.length;k++)html.classList.toggle('entree-'+k,k===courant+1);
+  if(lenis)lenis.scrollTo(0,{immediate:true,force:true});else window.scrollTo(0,0);
+  ctx=gsap.context(function(){
+    var tl=gsap.timeline();
+    V[courant](tl);
+    gsap.set([cadre,titre,tete],{visibility:'visible'});
+  });
+  num.textContent=String(courant+1).padStart(2,'0');nom.textContent=NOMS[courant];
+  try{history.replaceState(null,'','?t='+(courant+1))}catch(e){}
+}
+document.querySelectorAll('[data-essai]').forEach(function(b){b.addEventListener('click',function(){
+  var a=b.getAttribute('data-essai');jouer(a==='prec'?courant-1:a==='suiv'?courant+1:courant);
+})});
+var depart=parseInt(new URLSearchParams(location.search).get('t'),10);
+depart=depart>=1&&depart<=V.length?depart-1:0;
+/* On attend les polices (lignes du titre justes), sans jamais attendre plus d'une demi-seconde. */
+var polices=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+var lance=false;function lancer(){if(lance)return;lance=true;jouer(depart)}
+polices.then(lancer);setTimeout(lancer,500);
+})();
+})})</script>
+</body>
+</html>

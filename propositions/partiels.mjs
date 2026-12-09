@@ -173,14 +173,19 @@ const flottant = () =>
  * anime : charge GSAP, ScrollTrigger, Lenis et mouvement.js ; `script` est le corps de la fonction d'animation,
  * appelée avec (gsap, ScrollTrigger, lenis).
  */
-export function page({ id, numero, total, nom, titre, description, theme, css, corps, script = '', anime = false, zoom = false, badge = '', maquette = true }) {
+export function page({ id, numero, total, nom, titre, description, theme, css, corps, script = '', anime = false, zoom = false, badge = '', maquette = true, polices = [] }) {
   const donnees = { prixJour: logement.prixJour, wifiSemaine: logement.wifiSemaine, menage: logement.menage, capacite: logement.capacite, whatsapp: logement.whatsapp, lieu };
   const tete = anime
     ? `<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' anim');setTimeout(function(){if(!window.__mouvementPret)document.documentElement.classList.remove('anim')},2500)</script>`
     : `<script>document.documentElement.className='js'</script>`;
-  const scripts = [...(anime ? ['scripts/gsap.min.js', 'scripts/ScrollTrigger.min.js', 'scripts/lenis.min.js', 'mouvement.js'] : []), 'commun.js', ...(zoom ? ['zoom.js'] : [])]
-    .map((s) => `<script src="${ASSETS}/${s}" defer></script>`)
-    .join('\n');
+  const fichiers = [...(anime ? ['scripts/gsap.min.js', 'scripts/ScrollTrigger.min.js', 'scripts/lenis.min.js', 'mouvement.js'] : []), 'commun.js', ...(zoom ? ['zoom.js'] : [])];
+  const scripts = fichiers.map((s) => `<script src="${ASSETS}/${s}" defer></script>`).join('\n');
+  // Pages animées : les scripts sont chargés avant les photos. Sinon les photos passent devant et, sur une connexion
+  // lente, les scripts arrivent après le délai de secours : la page reste alors sans animation. Puis les polices indiquées.
+  const precharges = [
+    ...(anime ? fichiers : []).map((s) => `<link rel="preload" href="${ASSETS}/${s}" as="script">\n`),
+    ...polices.map((f) => `<link rel="preload" href="${ASSETS}/polices/${f}" as="font" type="font/woff2" crossorigin>\n`),
+  ].join('');
   // Site en ligne (maquette: false) : pas d'étiquette de retour aux propositions, page référençable.
   const etiquette = !maquette
     ? ''
@@ -200,7 +205,7 @@ export function page({ id, numero, total, nom, titre, description, theme, css, c
 <meta name="theme-color" content="${theme}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 ${tete}
-<link rel="stylesheet" href="${ASSETS}/polices/polices.css">
+${precharges}<link rel="stylesheet" href="${ASSETS}/polices/polices.css">
 <link rel="stylesheet" href="${ASSETS}/commun.css">
 <style>${css}</style>
 </head>

@@ -9,33 +9,37 @@
 <meta name="theme-color" content="#0d0c0a">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' anim');setTimeout(function(){if(!window.__mouvementPret)document.documentElement.classList.remove('anim')},2500)</script>
+<link rel="preload" href="assets/scripts/gsap.min.js" as="script">
+<link rel="preload" href="assets/scripts/ScrollTrigger.min.js" as="script">
+<link rel="preload" href="assets/scripts/lenis.min.js" as="script">
+<link rel="preload" href="assets/mouvement.js" as="script">
+<link rel="preload" href="assets/commun.js" as="script">
+<link rel="preload" href="assets/zoom.js" as="script">
+<link rel="preload" href="assets/polices/geist-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/polices/polices.css">
 <link rel="stylesheet" href="assets/commun.css">
 <style>
-:root{--fond:#fbf3e7;--surface:#fffaf2;--texte:#1d130e;--doux:#6a594b;--ligne:#e6d5bf;--accent:#1d130e;--accent-texte:#fbf3e7;--orange:#e2561d;--orange-fonce:#b9421a;--ocre:#e9a633;--police-titre:'Archivo',system-ui,sans-serif;--police-texte:'Archivo',system-ui,sans-serif;--rayon:16px}
-body{font-stretch:100%}
-h1,h2,h3,.resa-titre{font-weight:850;font-stretch:125%;text-transform:uppercase;letter-spacing:-.015em}
-main .btn{font-weight:700}
+:root{--fond:#fbf3e7;--surface:#fffaf2;--texte:#1d130e;--doux:#6a594b;--ligne:#e6d5bf;--accent:#1d130e;--accent-texte:#fbf3e7;--orange:#e2561d;--orange-fonce:#b9421a;--ocre:#e9a633;--rayon:16px}
+/* Une seule police partout (Geist, de commun.css), un seul style de titre : demi-gras, sans capitales forcées */
+h1,h2,h3,.resa-titre{font-weight:600;letter-spacing:-.025em}
 main .btn-secondaire{color:var(--texte);border-width:1.5px}
 
-/* En-tête et accueil : ceux de la proposition 01 « Visite », sombres, en Instrument Serif et Geist */
-.tete,.scene{--fond:#0d0c0a;--surface:#171512;--texte:#f1ece3;--doux:#aaa398;--ligne:rgba(241,236,227,.14);--accent:#efe6d4;--accent-texte:#0d0c0a;--laiton:#cfae76;--police-titre:'Instrument Serif',Georgia,serif;--police-texte:'Geist',system-ui,sans-serif;color:var(--texte);font-family:var(--police-texte)}
+/* En-tête et accueil : ceux de la proposition 01 « Visite », sombres */
+.tete,.scene{--fond:#0d0c0a;--surface:#171512;--texte:#f1ece3;--doux:#aaa398;--ligne:rgba(241,236,227,.14);--accent:#efe6d4;--accent-texte:#0d0c0a;--laiton:#cfae76;color:var(--texte)}
 .tete{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:32px;padding:14px var(--gouttiere);background:rgb(13 12 10/.92);border-bottom:1px solid var(--ligne);transition:background-color .3s ease,border-color .3s ease}
 /* Sur la photo : un simple dégradé, sans flou (son bord marquait la photo).
    « border-box » : sinon le dégradé se répète dans la bordure du bas et y trace un trait sombre. */
 .anim .tete:not(.est-plein){background:linear-gradient(rgb(13 12 10/.7),rgb(13 12 10/0)) border-box;border-bottom-color:transparent}
 @supports(backdrop-filter:blur(1px)){.tete{background:rgb(13 12 10/.8);backdrop-filter:blur(14px)}}
 .anim .tete:not(.est-plein){backdrop-filter:none}
-.tete-marque{font-family:var(--police-titre);font-size:1.75rem;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.tete-marque{font-size:1.375rem;font-weight:600;letter-spacing:-.025em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
 .tete-nav{display:flex;gap:28px;font-size:.9375rem}
 .tete-nav a{color:rgb(241 236 227/.72);text-decoration:none;padding:12px 0;transition:color .2s}
 .tete-nav a:hover{color:var(--texte)}
-.tete .btn,.scene .btn{font-weight:600}
 @media(max-width:980px){.tete-nav{display:none}}
 @media(max-width:420px){.tete-action{padding:0 1em;font-size:.9375rem}}
 
-.scene h1{font-family:var(--police-titre);font-weight:400;font-stretch:100%;text-transform:none;letter-spacing:-.01em}
-.scene h1 em{color:var(--laiton)}
+.scene h1 em{font-style:normal;color:var(--laiton)}
 .surtitre{font-size:.8125rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--laiton)}
 .scene .btn-secondaire{color:var(--texte);border-width:1px;border-color:rgba(241,236,227,.4)}
 .tarif{font-size:1.0625rem;color:rgb(241 236 227/.88)}
@@ -49,19 +53,31 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .scene-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgb(13 12 10/.5) 0%,rgb(13 12 10/0) 24%,rgb(13 12 10/0) 46%,rgb(13 12 10/.82) 100%)}
 .scene-voile{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(13 12 10/.78) 0%,rgb(13 12 10/.5) 38%,rgb(13 12 10/0) 68%),linear-gradient(0deg,rgb(13 12 10/.6) 0%,rgb(13 12 10/0) 45%)}
 .scene-titre{padding:120px var(--gouttiere) clamp(56px,10vh,104px);max-width:1180px}
-.scene-titre h1{font-size:clamp(3.1rem,8.4vw,8rem);line-height:.93;margin:20px 0 28px}
+.scene-titre h1{font-size:clamp(2.6rem,6.6vw,6.4rem);line-height:1;letter-spacing:-.035em;margin:18px 0 26px;max-width:15ch}
 @media(max-aspect-ratio:1/1){.scene-photo img{object-position:66% 50%}}
+
+/* Arrivée sur la page, une seule fois : six volets s'ouvrent sur la photo, puis le titre monte ligne par ligne.
+   Avant le lancement, l'accueil reste caché derrière les volets. */
+.anim .scene-photo,.anim .scene-titre,.anim .tete{visibility:hidden}
+.scene-titre{position:relative;z-index:1}
+.entree-volets{position:absolute;inset:0;z-index:0;display:none;grid-template-columns:repeat(6,1fr);pointer-events:none}
+.anim .entree-volets{display:grid}
+.entree-volets span{background:#0d0c0a;margin:0 -1px}
+/* Boutons animés par GSAP : une transition CSS sur transform les laisserait décalés. */
+.scene .actions .btn{transition-property:background-color,color,border-color,filter}
+/* Titre découpé en mots, chacun dans un masque, pour le faire monter ligne par ligne */
+.scene h1 .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .16em;margin:0 -.1em -.16em}
+.scene h1 .mi{display:inline-block}
 
 .chiffres{background:var(--orange);color:var(--texte)}
 .chiffres ul{max-width:var(--max);margin:0 auto;padding:clamp(48px,8vh,88px) var(--gouttiere);display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.chiffres strong{display:block;font-weight:900;font-stretch:125%;font-size:clamp(3rem,6vw,5.4rem);line-height:.9;letter-spacing:-.03em}
+.chiffres strong{display:block;font-weight:600;font-size:clamp(2.6rem,5vw,4.4rem);line-height:1;letter-spacing:-.035em}
 .chiffres span{display:block;margin-top:10px;font-weight:600;max-width:18ch}
 @media(max-width:860px){.chiffres ul{grid-template-columns:1fr 1fr}}
 
 .zone{max-width:var(--max);margin:0 auto;padding:clamp(88px,14vh,152px) var(--gouttiere)}
 .zone-tete{display:grid;gap:14px;margin-bottom:clamp(40px,6vh,64px);max-width:880px}
-.zone-tete h2{font-size:clamp(1.9rem,6.4vw,5.6rem);line-height:.9}
-@media(max-width:600px){h2{font-size:8.6vw}}
+.zone-tete h2{font-size:clamp(2rem,4.8vw,4rem);line-height:1.02}
 .zone-tete p{font-size:1.25rem;color:var(--doux);max-width:48ch}
 
 .sombre{--fond:#1d130e;--texte:#fbf3e7;--doux:#cbb9a6;--ligne:rgba(251,243,231,.16);--accent:#e9a633;--accent-texte:#1d130e;background:var(--fond);color:var(--texte)}
@@ -70,7 +86,7 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 /* La visite, sans animation : une grille de photos entières */
 .galerie-cadre{max-width:var(--max);margin:0 auto;padding:clamp(88px,14vh,152px) var(--gouttiere)}
 .galerie-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(32px,5vh,56px)}
-.galerie-tete h2{font-size:clamp(1.9rem,6.4vw,5.6rem);line-height:.9}
+.galerie-tete h2{font-size:clamp(2rem,4.8vw,4rem);line-height:1.02}
 .galerie-aide{margin-top:12px;color:var(--doux);font-weight:600}
 .aide-tactile{display:none}
 @media(hover:none) and (pointer:coarse){.aide-souris{display:none}.aide-tactile{display:inline}}
@@ -80,15 +96,15 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .vue-lien{border-radius:16px;overflow:hidden}
 .vue-lien img{width:100%;height:auto}
 .vue figcaption{display:grid;gap:6px;margin-top:16px}
-.vue-num{font-weight:900;font-stretch:125%;color:var(--ocre);line-height:1}
-.vue-nom{font-weight:850;font-stretch:125%;text-transform:uppercase;font-size:clamp(1.4rem,2.2vw,2rem);line-height:.95;letter-spacing:-.015em}
+.vue-num{font-weight:600;color:var(--ocre);line-height:1;font-variant-numeric:tabular-nums}
+.vue-nom{font-weight:600;font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:1.1;letter-spacing:-.025em}
 .vue-texte{color:var(--doux);font-size:.9375rem;max-width:48ch}
 
 /* La visite animée : mur incurvé vu de l'intérieur, qui tourne pièce après pièce */
 .anim .galerie-cadre{position:relative;max-width:none;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr);padding:100px var(--gouttiere) 20px;overflow:hidden}
 .anim .galerie-tete{margin-bottom:0}
-.anim .galerie-tete h2{font-size:clamp(1.9rem,4.2vw,3.8rem)}
-.anim .galerie-compteur{display:block;font-weight:900;font-stretch:125%;font-size:clamp(1.25rem,2.4vw,2rem);line-height:1;color:var(--ocre);font-variant-numeric:tabular-nums}
+.anim .galerie-tete h2{font-size:clamp(1.9rem,3.6vw,3.2rem)}
+.anim .galerie-compteur{display:block;font-weight:600;font-size:clamp(1.25rem,2.2vw,1.875rem);line-height:1;color:var(--ocre);font-variant-numeric:tabular-nums}
 .anim .galerie-scene{position:relative;perspective:var(--P,2400px);perspective-origin:50% 42%}
 .anim .anneau{--ratio:0.6648;display:block;position:absolute;left:50%;top:42%;width:var(--w,700px);height:calc(var(--w,700px)*var(--ratio));transform-style:preserve-3d;transform:translate(-50%,-50%) translateZ(var(--R,1200px)) rotateY(var(--rot,0deg))}
 /* L'anneau est placé devant les photos dans l'espace 3D : il laisse passer les clics jusqu'à elles. */
@@ -100,15 +116,15 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .essentiel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .essentiel li{display:flex;gap:16px;padding:24px;border:1.5px solid var(--texte);border-radius:22px;background:var(--surface)}
 .essentiel .i{width:28px;height:28px;color:var(--orange-fonce)}
-.essentiel h3{font-size:1.0625rem;font-weight:800;font-stretch:100%;text-transform:none;letter-spacing:0;margin-bottom:4px}
+.essentiel h3{font-size:1.0625rem;letter-spacing:-.01em;margin-bottom:4px}
 .essentiel p{color:var(--doux);font-size:.9375rem}
 @media(max-width:960px){.essentiel{grid-template-columns:1fr 1fr}}
 @media(max-width:580px){.essentiel{grid-template-columns:1fr}}
 
 .tarifs{display:grid;grid-template-columns:1fr minmax(0,500px);gap:clamp(40px,7vw,112px);align-items:start}
 .tarifs > *{min-width:0}
-.prix{font-weight:900;font-stretch:125%;font-size:clamp(3.2rem,7.4vw,6.6rem);line-height:.86;letter-spacing:-.03em;margin:12px 0}
-.prix small{display:block;font-size:.3em;letter-spacing:0;margin-top:10px}
+.prix{font-weight:600;font-size:clamp(3rem,6.4vw,5.6rem);line-height:.95;letter-spacing:-.04em;margin:12px 0}
+.prix small{display:block;font-size:max(.3em,1rem);font-weight:500;letter-spacing:0;margin-top:12px}
 .tarif-points{display:grid;gap:12px;margin-top:32px}
 .tarif-points li{display:flex;gap:12px}
 .tarif-points .i{color:var(--ocre);margin-top:4px}
@@ -117,17 +133,17 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 @media(max-width:920px){.tarifs{grid-template-columns:1fr}}
 .conditions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .condition{padding:24px;border-radius:22px;background:var(--surface);border:1.5px solid var(--texte)}
-.condition h3{font-size:1.25rem;line-height:1;margin-bottom:14px}
+.condition h3{font-size:1.25rem;line-height:1.1;margin-bottom:14px}
 .condition ul{display:grid;gap:10px;padding:0;color:var(--doux);font-size:.9375rem}
 @media(max-width:1040px){.conditions{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.conditions{grid-template-columns:1fr}}
-.faq-liste summary{font-weight:700}
+.faq-liste summary{font-weight:600}
 .final{background:var(--ocre);color:#1d130e;text-align:center}
 .final .zone-tete{margin-inline:auto;justify-items:center}
 .final .actions{justify-content:center}
 .final .btn-secondaire{color:#1d130e}
 .pied{max-width:var(--max);margin:0 auto;padding:56px var(--gouttiere) 96px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
-.pied-marque{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(3rem,12vw,9rem);line-height:.85;letter-spacing:-.03em;margin-bottom:16px}
+.pied-marque{font-weight:600;font-size:clamp(3rem,10vw,7.5rem);line-height:.95;letter-spacing:-.05em;margin-bottom:16px}
 .pied-haut p:not(.pied-marque){color:var(--doux)}
 .pied-note{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:.9375rem}
 .pied-actions{display:flex;flex-wrap:wrap;gap:12px}
@@ -150,6 +166,7 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
   <section class="scene" id="accueil" aria-label="Accueil" data-accueil>
     <div class="scene-photo"><img src="assets/photos/sejour-1280.webp" srcset="assets/photos/sejour-640.webp 640w, assets/photos/sejour-960.webp 960w, assets/photos/sejour-1280.webp 1280w" sizes="100vw" width="1280" height="851" alt="Grand séjour lumineux : mur ardoise, deux fenêtres ouvertes sur la verdure, ventilateur de plafond, climatiseur et salon en rotin" fetchpriority="high" decoding="async"></div>
     <div class="scene-voile" aria-hidden="true"></div>
+    <div class="entree-volets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="scene-titre">
       <p class="surtitre">Zopah · Abomey-Calavi</p>
       <h1>Un appartement meublé, <em>ouvert sur la lumière.</em></h1>
@@ -280,9 +297,62 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 <script src="assets/commun.js" defer></script>
 <script src="assets/zoom.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(window.MakHomMouvement)window.MakHomMouvement(function(gsap,ScrollTrigger,lenis){
+/* Arrivée : six volets s'ouvrent sur la photo, puis le titre monte ligne par ligne. Une seule fois, au chargement. */
+(function(){
+var accueil=document.querySelector('.scene'),cadre=accueil.querySelector('.scene-photo'),image=cadre.querySelector('img'),voile=accueil.querySelector('.scene-voile'),fenetre=accueil.querySelector('.entree-volets'),volets=gsap.utils.toArray(fenetre.children);
+var titre=accueil.querySelector('.scene-titre'),sur=titre.querySelector('.surtitre'),h1=titre.querySelector('h1'),tarif=titre.querySelector('.tarif'),actions=titre.querySelector('.actions'),tete=document.querySelector('.tete');
+function montrer(){gsap.set([cadre,titre,tete],{visibility:'visible'});gsap.set(fenetre,{display:'none'})}
+/* Page ouverte plus bas (lien vers une section, rechargement) : l'accueil s'affiche sans transition. */
+function plusBas(){return window.scrollY>40||(location.hash&&location.hash!=='#accueil')}
+if(plusBas()){montrer();return}
+/* Le titre est découpé en mots masqués ; le lecteur d'écran lit le titre entier. */
+h1.setAttribute('aria-label',h1.textContent.split(' ').filter(Boolean).join(' '));
+(function parcourir(noeud){
+  Array.prototype.slice.call(noeud.childNodes).forEach(function(n){
+    if(n.nodeType===1){parcourir(n);return}
+    if(n.nodeType!==3)return;
+    var frag=document.createDocumentFragment();
+    n.textContent.split(' ').forEach(function(mot,i){
+      if(i>0)frag.appendChild(document.createTextNode(' '));
+      if(!mot)return;
+      var m=document.createElement('span'),mi=document.createElement('span');
+      m.className='m';m.setAttribute('aria-hidden','true');mi.className='mi';mi.textContent=mot;m.appendChild(mi);frag.appendChild(m);
+    });
+    noeud.replaceChild(frag,n);
+  });
+})(h1);
+/* Les mots regroupés par ligne affichée. */
+function lignes(){var groupes=[],haut=null;Array.prototype.forEach.call(h1.querySelectorAll('.m'),function(m){var t=Math.round(m.getBoundingClientRect().top);if(haut===null||Math.abs(t-haut)>4){groupes.push([]);haut=t}groupes[groupes.length-1].push(m.firstChild)});return groupes}
+var lance=false,ctx=gsap.context(function(){});
+function lancer(){
+  if(lance)return;lance=true;
+  if(plusBas()){montrer();return}
+  ctx.add(function(){
+    var tl=gsap.timeline({onComplete:function(){gsap.set(fenetre,{display:'none'})}});
+    tl.from(image,{scale:1.15,duration:2.4,ease:'power3.out'},0)
+      .to(volets,{scaleY:0,duration:1.1,ease:'power4.inOut',stagger:{each:.08,from:'center'},transformOrigin:function(i){return i%2?'50% 100%':'50% 0%'}},.25)
+      .from(voile,{autoAlpha:0,duration:1},.9)
+      .from(sur,{autoAlpha:0,y:14,duration:.8,ease:'power3.out'},1.2);
+    lignes().forEach(function(g,i){tl.from(g,{yPercent:115,duration:1.05,ease:'power4.out'},1.3+i*.12)});
+    tl.from(tarif,{autoAlpha:0,y:16,duration:.9,ease:'power3.out'},1.8)
+      .from(actions.children,{autoAlpha:0,y:16,duration:.9,ease:'power3.out',stagger:.08},1.9)
+      .from(tete,{autoAlpha:0,y:-12,duration:.8,ease:'power2.out'},2.05);
+    gsap.set([cadre,titre,tete],{visibility:'visible'});
+  });
+}
+/* On attend les polices (lignes du titre justes), sans jamais attendre plus d'une demi-seconde.
+   En cas d'erreur, l'accueil s'affiche tel quel. */
+var polices=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+function essayer(){try{lancer()}catch(e){console.error(e);ctx.revert();montrer()}}
+polices.then(essayer);setTimeout(essayer,500);
+})();
+
 // L'en-tête est en dégradé en haut de page, sur la photo ; il devient plein dès qu'on défile,
 // pour que le titre ne passe pas sous des liens transparents.
-ScrollTrigger.create({trigger:'.scene',start:'top -40px',end:'max',toggleClass:{targets:'.tete',className:'est-plein'}});
+// (Un ScrollTrigger « end:'max' » le rendait de nouveau transparent tout en bas de la page.)
+var bandeau=document.querySelector('.tete');
+function bandeauPlein(){bandeau.classList.toggle('est-plein',window.scrollY>40)}
+window.addEventListener('scroll',bandeauPlein,{passive:true});bandeauPlein();
 /* Galerie courbe : les photos gardent leur format, la carte prend la hauteur de la plus haute. */
 var anneau=document.querySelector('.anneau'),scene=document.querySelector('.galerie-scene'),vues=gsap.utils.toArray('.vue'),compteur=document.querySelector('[data-compteur]');
 var legendes=vues.map(function(v){return v.querySelector('figcaption')});
