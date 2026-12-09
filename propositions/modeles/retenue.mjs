@@ -187,11 +187,13 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .scene h1 .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .16em;margin:0 -.1em -.16em}
 .scene h1 .mi{display:inline-block}
 
-.chiffres{background:var(--orange);color:var(--texte)}
-.chiffres ul{max-width:var(--max);margin:0 auto;padding:clamp(48px,8vh,88px) var(--gouttiere);display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.chiffres strong{display:block;font-weight:600;font-size:clamp(2.6rem,5vw,4.4rem);line-height:1;letter-spacing:-.035em}
+/* Bandeau des chiffres en blanc. Son orange est un peu plus soutenu que --orange : le blanc y reste lisible (contraste 4,5:1).
+   Colonnes à la largeur de leur contenu, réparties sur la largeur : les chiffres ne se touchent jamais. */
+.chiffres{background:#cf4813;color:#fff}
+.chiffres ul{max-width:var(--max);margin:0 auto;padding:clamp(48px,8vh,88px) var(--gouttiere);display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:40px clamp(40px,6vw,96px)}
+.chiffres strong{display:block;font-weight:600;font-size:clamp(2.4rem,5vw,4.4rem);line-height:1;letter-spacing:-.035em}
 .chiffres span{display:block;margin-top:10px;font-weight:600;max-width:18ch}
-@media(max-width:860px){.chiffres ul{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.chiffres ul{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:40px 48px}}
 
 .zone{max-width:var(--max);margin:0 auto;padding:clamp(88px,14vh,152px) var(--gouttiere)}
 .zone-tete{display:grid;gap:14px;margin-bottom:clamp(40px,6vh,64px);max-width:880px}

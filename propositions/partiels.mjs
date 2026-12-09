@@ -161,7 +161,7 @@ export function piedDePage({ classe = 'pied' } = {}) {
     <p class="pied-note">${icone('lieu')}${notePrivee}</p>
   </div>
   <div class="pied-actions">${boutonReserver()}${boutonQuestion()}</div>
-  <p class="pied-bas">© 2026 ${logement.marque}</p>
+  <p class="pied-bas">© 2026 ${logement.marque} · by Novafriq</p>
 </footer>`;
 }
 
