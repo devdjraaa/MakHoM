@@ -19,13 +19,13 @@
 <link rel="stylesheet" href="../../assets/polices/polices.css">
 <link rel="stylesheet" href="../../assets/commun.css">
 <style>
-:root{--fond:#fbf3e7;--surface:#fffaf2;--texte:#1d130e;--doux:#6a594b;--ligne:#e6d5bf;--accent:#1d130e;--accent-texte:#fbf3e7;--orange:#e2561d;--orange-fonce:#b9421a;--ocre:#e9a633;--rayon:16px}
+:root{--fond:#fff;--surface:#fff;--texte:#1d130e;--doux:#6a594b;--ligne:#e6d5bf;--accent:#1d130e;--accent-texte:#fff;--orange:#e2561d;--orange-fonce:#b9421a;--ocre:#e9a633;--rayon:16px}
 /* Une seule police partout (Geist, de commun.css), un seul style de titre : demi-gras, sans capitales forcées */
 h1,h2,h3,.resa-titre{font-weight:600;letter-spacing:-.025em}
 main .btn-secondaire{color:var(--texte);border-width:1.5px}
 
 /* En-tête et accueil : ceux de la proposition 01 « Visite », sombres */
-.tete,.scene{--fond:#0d0c0a;--surface:#171512;--texte:#f1ece3;--doux:#aaa398;--ligne:rgba(241,236,227,.14);--accent:#efe6d4;--accent-texte:#0d0c0a;--laiton:#cfae76;color:var(--texte)}
+.tete,.scene{--fond:#0d0c0a;--surface:#171512;--texte:#fff;--doux:#aaa398;--ligne:rgba(255,255,255,.14);--accent:#fff;--accent-texte:#0d0c0a;--laiton:#cfae76;color:var(--texte)}
 .tete{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:32px;padding:14px var(--gouttiere);background:rgb(13 12 10/.92);border-bottom:1px solid var(--ligne);transition:background-color .3s ease,border-color .3s ease}
 /* Sur la photo : un simple dégradé, sans flou (son bord marquait la photo).
    « border-box » : sinon le dégradé se répète dans la bordure du bas et y trace un trait sombre. */
@@ -34,15 +34,15 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .anim .tete:not(.est-plein){backdrop-filter:none}
 .tete-marque{font-size:1.375rem;font-weight:600;letter-spacing:-.025em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
 .tete-nav{display:flex;gap:28px;font-size:.9375rem}
-.tete-nav a{color:rgb(241 236 227/.72);text-decoration:none;padding:12px 0;transition:color .2s}
+.tete-nav a{color:rgb(255 255 255/.72);text-decoration:none;padding:12px 0;transition:color .2s}
 .tete-nav a:hover{color:var(--texte)}
 @media(max-width:980px){.tete-nav{display:none}}
 @media(max-width:420px){.tete-action{padding:0 1em;font-size:.9375rem}}
 
 .scene h1 em{font-style:normal;color:var(--laiton)}
 .surtitre{font-size:.8125rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--laiton)}
-.scene .btn-secondaire{color:var(--texte);border-width:1px;border-color:rgba(241,236,227,.4)}
-.tarif{font-size:1.0625rem;color:rgb(241 236 227/.88)}
+.scene .btn-secondaire{color:var(--texte);border-width:1px;border-color:rgba(255,255,255,.4)}
+.tarif{font-size:1.0625rem;color:rgb(255 255 255/.88)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .scene-titre .actions{margin-top:30px}
 
@@ -69,9 +69,8 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .scene h1 .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .16em;margin:0 -.1em -.16em}
 .scene h1 .mi{display:inline-block}
 
-/* Bandeau des chiffres en blanc. Son orange est un peu plus soutenu que --orange : le blanc y reste lisible (contraste 4,5:1).
-   Colonnes à la largeur de leur contenu, réparties sur la largeur : les chiffres ne se touchent jamais. */
-.chiffres{background:#cf4813;color:#fff}
+/* Bandeau des chiffres : colonnes à la largeur de leur contenu, réparties sur la largeur, pour que les chiffres ne se touchent jamais. */
+.chiffres{background:var(--orange);color:var(--texte)}
 .chiffres ul{max-width:var(--max);margin:0 auto;padding:clamp(48px,8vh,88px) var(--gouttiere);display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:40px clamp(40px,6vw,96px)}
 .chiffres strong{display:block;font-weight:600;font-size:clamp(2.4rem,5vw,4.4rem);line-height:1;letter-spacing:-.035em}
 .chiffres span{display:block;margin-top:10px;font-weight:600;max-width:18ch}
@@ -82,7 +81,7 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .zone-tete h2{font-size:clamp(2rem,4.8vw,4rem);line-height:1.02}
 .zone-tete p{font-size:1.25rem;color:var(--doux);max-width:48ch}
 
-.sombre{--fond:#1d130e;--texte:#fbf3e7;--doux:#cbb9a6;--ligne:rgba(251,243,231,.16);--accent:#e9a633;--accent-texte:#1d130e;background:var(--fond);color:var(--texte)}
+.sombre{--fond:#1d130e;--texte:#fff;--doux:#cbb9a6;--ligne:rgba(255,255,255,.16);--accent:#e9a633;--accent-texte:#1d130e;background:var(--fond);color:var(--texte)}
 .sombre .zone-tete h2 span{color:var(--ocre)}
 
 /* La visite, sans animation : une grille de photos entières */
@@ -130,7 +129,7 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .tarif-points{display:grid;gap:12px;margin-top:32px}
 .tarif-points li{display:flex;gap:12px}
 .tarif-points .i{color:var(--ocre);margin-top:4px}
-.carte{--fond:#fffaf2;--texte:#1d130e;--doux:#6a594b;--ligne:#e6d5bf;--accent:#1d130e;--accent-texte:#fbf3e7;background:var(--fond);color:var(--texte);border-radius:28px;padding:clamp(24px,3vw,40px)}
+.carte{--fond:#fff;--texte:#1d130e;--doux:#6a594b;--ligne:#e6d5bf;--accent:#1d130e;--accent-texte:#fff;background:var(--fond);color:var(--texte);border-radius:28px;padding:clamp(24px,3vw,40px)}
 .resa-titre{font-size:1.75rem;line-height:1}
 @media(max-width:920px){.tarifs{grid-template-columns:1fr}}
 .conditions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -149,6 +148,7 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .pied-haut p:not(.pied-marque){color:var(--doux)}
 .pied-note{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:.9375rem}
 .pied-actions{display:flex;flex-wrap:wrap;gap:12px}
+.zoom{color:#fff}.zoom :focus-visible{outline-color:#fff}.zoom-texte{color:rgb(255 255 255/.78)}
 .pied-bas{grid-column:1/-1;color:var(--doux);font-size:.875rem}
 @media(max-width:760px){.pied{grid-template-columns:1fr}}
 </style>
