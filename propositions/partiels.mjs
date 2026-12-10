@@ -112,7 +112,9 @@ export const boutonReserver = (classe = '') => `<a class="btn btn-principal${cla
 export const boutonQuestion = (classe = '') =>
   `<a class="btn btn-secondaire${classe ? ` ${classe}` : ''}" data-question href="${waStatique(`Bonjour, j’ai une question sur l’appartement de ${lieu}.`)}">${icone('message')}Poser une question</a>`;
 
-export const ligneTarif = () => `${prix} par jour · jusqu’à ${logement.capacite} personnes · électricité selon compteur`;
+/** Ligne de prix sous le titre. La page retenue la donne sans l'électricité, qui reste détaillée dans les tarifs et la FAQ. */
+export const ligneTarif = ({ electricite = true } = {}) =>
+  `${prix} par jour · jusqu’à ${logement.capacite} personnes${electricite ? ' · électricité selon compteur' : ''}`;
 
 /** En-tête : la marque, quatre ancres, l'action principale. */
 export function entete({ classe = 'tete', marque = logement.marque } = {}) {

@@ -283,7 +283,7 @@ ${entete()}
     <div class="scene-titre">
       <p class="surtitre">${logement.quartier} · ${logement.ville}</p>
       <h1>Un appartement meublé, <em>ouvert sur la lumière.</em></h1>
-      <p class="tarif">${ligneTarif()}</p>
+      <p class="tarif">${ligneTarif({ electricite: false })}</p>
       <div class="actions">${boutonReserver()}${boutonQuestion()}</div>
     </div>
   </section>
