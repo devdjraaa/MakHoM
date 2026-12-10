@@ -174,8 +174,9 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .scene-voile{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(13 12 10/.74) 0%,rgb(13 12 10/.58) 32%,rgb(13 12 10/.24) 56%,rgb(13 12 10/0) 72%),linear-gradient(0deg,rgb(13 12 10/.55) 0%,rgb(13 12 10/0) 50%)}
 .scene .surtitre,.scene h1,.scene .tarif{text-shadow:0 1px 2px rgb(13 12 10/.3),0 2px 22px rgb(13 12 10/.45)}
 .scene-titre{padding:120px var(--gouttiere) clamp(56px,10vh,104px);max-width:1180px}
-.scene-titre h1{font-size:clamp(2.6rem,6.6vw,6.4rem);line-height:1;letter-spacing:-.035em;margin:18px 0 26px;max-width:15ch}
-@media(max-aspect-ratio:1/1){.scene-photo img{object-position:${CADRAGE_PORTRAIT} 50%}.scene-voile{background:linear-gradient(0deg,rgb(13 12 10/.88) 0%,rgb(13 12 10/.72) 42%,rgb(13 12 10/.5) 58%,rgb(13 12 10/0) 76%)}}
+.scene-titre h1{font-size:clamp(2.35rem,5.6vw,5.4rem);line-height:1;letter-spacing:-.035em;margin:18px 0 26px;max-width:16ch}
+@media(max-aspect-ratio:1/1){.scene-photo img{object-position:${CADRAGE_PORTRAIT} 50%}.scene-voile{background:linear-gradient(0deg,rgb(13 12 10/.88) 0,rgb(13 12 10/.72) 360px,rgb(13 12 10/.5) 500px,rgb(13 12 10/0) 660px)}}
+/* Sur écran vertical, l'ombre est mesurée depuis le bas en pixels : elle suit le texte (posé en bas), quelle que soit la hauteur de l'écran. */
 
 /* Arrivée sur la page, une seule fois : six volets s'ouvrent sur la photo, puis le titre monte ligne par ligne.
    Avant le lancement, l'accueil reste caché derrière les volets. */
@@ -282,7 +283,7 @@ ${entete()}
     <div class="entree-volets" aria-hidden="true">${'<span></span>'.repeat(6)}</div>
     <div class="scene-titre">
       <p class="surtitre">${logement.quartier} · ${logement.ville}</p>
-      <h1>Un appartement meublé, <em>ouvert sur la lumière.</em></h1>
+      <h1>Un appartement meublé de 03 chambres et un salon, <em>ouvert sur la lumière.</em></h1>
       <p class="tarif">${ligneTarif({ electricite: false })}</p>
       <div class="actions">${boutonReserver()}${boutonQuestion()}</div>
     </div>

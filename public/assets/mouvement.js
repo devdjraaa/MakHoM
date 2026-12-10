@@ -62,6 +62,35 @@ window.MakHomMouvement = function (init) {
     });
   });
 
+  // Page ouverte sur une section (lien partagé vers #reserver…) : le navigateur y descend, mais les recalculs
+  // de ScrollTrigger au chargement remettent parfois la page en haut (ils rétablissent une position notée avant
+  // le saut). On revient à la section après chaque recalcul, jusqu'au premier geste du visiteur.
+  // La position est mesurée à l'image suivante : pendant un recalcul, les sections épinglées (galerie) sont
+  // momentanément retirées et tout ce qui suit paraît plus haut qu'il ne l'est.
+  var ancre = null;
+  try { ancre = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (e) { ancre = null; }
+  if (ancre) {
+    var gestes = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    var image = 0;
+    var rejoindre = function () {
+      cancelAnimationFrame(image);
+      image = requestAnimationFrame(function () {
+        var y = Math.round(ancre.getBoundingClientRect().top + window.scrollY);
+        if (Math.abs(window.scrollY - y) < 2) return;
+        // Lenis garde la hauteur de page mesurée avant l'épinglage, qui limiterait la descente : on la remesure.
+        if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); }
+        else window.scrollTo(0, y);
+      });
+    };
+    var lacher = function () {
+      cancelAnimationFrame(image);
+      ScrollTrigger.removeEventListener('refresh', rejoindre);
+      gestes.forEach(function (g) { window.removeEventListener(g, lacher, true); });
+    };
+    ScrollTrigger.addEventListener('refresh', rejoindre);
+    gestes.forEach(function (g) { window.addEventListener(g, lacher, { capture: true, passive: true }); });
+  }
+
   window.__mouvementPret = true;
   try {
     init(gsap, ScrollTrigger, lenis);
