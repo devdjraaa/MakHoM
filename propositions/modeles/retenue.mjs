@@ -157,7 +157,7 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 @media(max-width:980px){.tete-nav{display:none}}
 @media(max-width:420px){.tete-action{padding:0 1em;font-size:.9375rem}}
 
-.scene h1 em{font-style:normal;color:var(--laiton)}
+.scene h1 em{font-style:normal;color:var(--ocre)}
 .surtitre{font-size:.8125rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--laiton)}
 .scene .btn-secondaire{color:var(--texte);border-width:1px;border-color:rgba(255,255,255,.4)}
 .tarif{font-size:1.0625rem;color:rgb(255 255 255/.88)}
@@ -171,7 +171,7 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 /* Ombres limitées à ce qui en a besoin : un léger dégradé sous l'en-tête, et la colonne du texte (en bas sur écran vertical).
    Le reste de la photo garde sa lumière. Les textes ont une ombre douce pour rester lisibles sur les parties claires. */
 .scene-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgb(13 12 10/.4) 0%,rgb(13 12 10/0) 20%)}
-.scene-voile{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(13 12 10/.74) 0%,rgb(13 12 10/.58) 32%,rgb(13 12 10/.24) 56%,rgb(13 12 10/0) 72%),linear-gradient(0deg,rgb(13 12 10/.55) 0%,rgb(13 12 10/0) 50%)}
+.scene-voile{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(13 12 10/.74) 0%,rgb(13 12 10/.62) 34%,rgb(13 12 10/.42) 56%,rgb(13 12 10/0) 76%),linear-gradient(0deg,rgb(13 12 10/.55) 0%,rgb(13 12 10/0) 50%)}
 .scene .surtitre,.scene h1,.scene .tarif{text-shadow:0 1px 2px rgb(13 12 10/.3),0 2px 22px rgb(13 12 10/.45)}
 .scene-titre{padding:120px var(--gouttiere) clamp(56px,10vh,104px);max-width:1180px}
 .scene-titre h1{font-size:clamp(2.35rem,5.6vw,5.4rem);line-height:1;letter-spacing:-.035em;margin:18px 0 26px;max-width:16ch}
@@ -285,7 +285,7 @@ ${entete()}
     <div class="entree-volets" aria-hidden="true">${'<span></span>'.repeat(6)}</div>
     <div class="scene-titre">
       <p class="surtitre">${logement.quartier} · ${logement.ville}</p>
-      <h1>Un appartement meublé de 03 chambres et un salon, <em>ouvert sur la lumière.</em></h1>
+      <h1>Un appartement meublé de <em>03 chambres et un salon très spacieux, ouvert sur la lumière.</em></h1>
       <p class="tarif">${ligneTarif({ electricite: false })}</p>
       <div class="actions">${boutonReserver()}${boutonQuestion()}</div>
     </div>
