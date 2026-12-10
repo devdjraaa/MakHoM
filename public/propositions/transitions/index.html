@@ -87,12 +87,14 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 .scene h1 .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .16em;margin:0 -.1em -.16em}
 .scene h1 .mi{display:inline-block}
 
-/* Bandeau des chiffres : colonnes à la largeur de leur contenu, réparties sur la largeur, pour que les chiffres ne se touchent jamais. */
+/* Bandeau des chiffres : six chiffres sur une grille de trois colonnes égales (deux sur écran étroit),
+   chacun sous un filet fin, comme une fiche technique. Les légendes tiennent sur deux lignes. */
 .chiffres{background:var(--orange);color:var(--texte)}
-.chiffres ul{max-width:var(--max);margin:0 auto;padding:clamp(48px,8vh,88px) var(--gouttiere);display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:40px clamp(40px,6vw,96px)}
+.chiffres ul{max-width:var(--max);margin:0 auto;padding:clamp(48px,8vh,88px) var(--gouttiere);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vh,56px) clamp(32px,5vw,72px)}
+.chiffres li{padding-top:clamp(20px,3vh,28px);border-top:1.5px solid rgb(29 19 14/.3)}
 .chiffres strong{display:block;font-weight:600;font-size:clamp(2.4rem,5vw,4.4rem);line-height:1;letter-spacing:-.035em}
-.chiffres span{display:block;margin-top:10px;font-weight:600;max-width:18ch}
-@media(max-width:860px){.chiffres ul{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:40px 48px}}
+.chiffres span{display:block;margin-top:12px;font-weight:600;max-width:24ch}
+@media(max-width:860px){.chiffres ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}}
 
 .zone{max-width:var(--max);margin:0 auto;padding:clamp(88px,14vh,152px) var(--gouttiere)}
 .zone-tete{display:grid;gap:14px;margin-bottom:clamp(40px,6vh,64px);max-width:880px}
@@ -225,6 +227,8 @@ html:not(.anim) .essai{display:none}
   <section class="chiffres" aria-label="En bref">
     <ul role="list">
       <li data-reveal><strong>30 000</strong><span>FCFA par jour</span></li>
+      <li data-reveal><strong>3</strong><span>chambres</span></li>
+      <li data-reveal><strong>1</strong><span>salon</span></li>
       <li data-reveal><strong>6</strong><span>personnes au plus</span></li>
       <li data-reveal><strong>1</strong><span>véhicule dans la cour</span></li>
       <li data-reveal><strong>7&nbsp;j</strong><span>pour annuler gratuitement avant l’arrivée</span></li>

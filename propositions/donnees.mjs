@@ -16,6 +16,9 @@ export const logement = {
   paiements: ['virement bancaire', 'Mobile Money (MoMo)'],
   // Contrat, article 2
   capacite: 6,
+  // Donnés par l'utilisateur le 2026-12-10 (titre de l'accueil)
+  chambres: 3,
+  salons: 1,
   // Contrat, article 4
   wifiSemaine: 5000,
   menage: 5000,
