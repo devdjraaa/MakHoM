@@ -31,6 +31,7 @@
 <link rel="preload" href="assets/mouvement.js" as="script">
 <link rel="preload" href="assets/commun.js" as="script">
 <link rel="preload" href="assets/zoom.js" as="script">
+<link rel="preload" href="assets/mesure.js" as="script">
 <link rel="preload" href="assets/polices/geist-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/polices/polices.css">
 <link rel="stylesheet" href="assets/commun.css">
@@ -314,14 +315,23 @@ main .btn-secondaire{color:var(--texte);border-width:1.5px}
 <script type="application/json" id="galerie">[{"nom":"sejour","src":"assets/photos/sejour-1280.webp","srcset":"assets/photos/sejour-640.webp 640w, assets/photos/sejour-960.webp 960w, assets/photos/sejour-1280.webp 1280w","largeur":1280,"hauteur":851,"alt":"Grand séjour lumineux : mur ardoise, deux fenêtres ouvertes sur la verdure, ventilateur de plafond, climatiseur et salon en rotin","titre":"Le séjour","texte":"Deux grandes fenêtres sur la verdure, un mur ardoise, un ventilateur au plafond et la climatisation. La lumière entre de deux côtés."},{"nom":"salon","src":"assets/photos/salon-1280.webp","srcset":"assets/photos/salon-640.webp 640w, assets/photos/salon-960.webp 960w, assets/photos/salon-1280.webp 1280w","largeur":1280,"hauteur":851,"alt":"Deux fauteuils et un canapé en rotin tressé, coussins en pagne orange et rouge, table basse en rotin, climatiseur au mur","titre":"Le coin salon","texte":"Fauteuils et canapé en rotin tressé, coussins en pagne, table basse assortie. La fenêtre donne sur les toits."},{"nom":"salle-a-manger","src":"assets/photos/salle-a-manger-1280.webp","srcset":"assets/photos/salle-a-manger-640.webp 640w, assets/photos/salle-a-manger-960.webp 960w, assets/photos/salle-a-manger-1280.webp 1280w","largeur":1280,"hauteur":851,"alt":"Table en bois massif à plateau blanc entourée de six chaises, desserte en laiton, passe-plat ouvert sur la cuisine","titre":"Le coin repas","texte":"Une table de six couverts en bois massif, une desserte en laiton et un passe-plat ouvert sur la cuisine."},{"nom":"cuisine","src":"assets/photos/cuisine-1280.webp","srcset":"assets/photos/cuisine-640.webp 640w, assets/photos/cuisine-960.webp 960w, assets/photos/cuisine-1280.webp 1280w","largeur":1280,"hauteur":851,"alt":"Cuisine aux murs carrelés de blanc, évier inox, placards en bois, sol en carreaux gris, passe-plat vers le coin repas","titre":"La cuisine","texte":"Plan de travail carrelé, évier inox, placards en bois. Le passe-plat la relie au coin repas."},{"nom":"chambre","src":"assets/photos/chambre-1280.webp","srcset":"assets/photos/chambre-640.webp 640w, assets/photos/chambre-960.webp 960w, assets/photos/chambre-1280.webp 1280w","largeur":1280,"hauteur":850,"alt":"Chambre avec lit double en bois et draps gris, fenêtres sur les palmiers, porte ouverte sur une salle d’eau","titre":"La chambre","texte":"Un lit double en bois, des fenêtres sur les palmiers, et une porte qui ouvre sur sa salle d’eau."},{"nom":"salle-de-bain","src":"assets/photos/salle-de-bain-1280.webp","srcset":"assets/photos/salle-de-bain-640.webp 640w, assets/photos/salle-de-bain-960.webp 960w, assets/photos/salle-de-bain-1280.webp 1280w","largeur":1280,"hauteur":838,"alt":"Salle de bain au carrelage effet marbre avec baignoire, douchette, lavabo sur colonne, miroir et fenêtre","titre":"La salle de bain","texte":"Baignoire avec douchette, lavabo sur colonne, carrelage effet marbre et une fenêtre pour la lumière du jour."}]</script>
 
 <a class="flottant" data-question href="https://wa.me/2290155510000?text=Bonjour%2C%20j%E2%80%99ai%20une%20question%20sur%20l%E2%80%99appartement%20de%20Zopah%2C%20Abomey-Calavi."><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Poser une question</a>
+<section class="choix-mesure" id="choix-mesure" aria-labelledby="choix-mesure-titre" hidden>
+  <p class="choix-mesure-titre" id="choix-mesure-titre">Mesure d’audience</p>
+  <p>Avec votre accord, Google Analytics compte les visites du site (cookies de mesure). Si vous refusez, rien n’est mesuré. Lien « Cookies » en bas de page pour changer d’avis.</p>
+  <div class="choix-mesure-actions">
+    <button type="button" class="btn btn-secondaire" data-mesure="non">Refuser</button>
+    <button type="button" class="btn btn-principal" data-mesure="oui">Accepter</button>
+  </div>
+</section>
 
-<script type="application/json" id="donnees">{"prixJour":30000,"wifiSemaine":5000,"menage":5000,"capacite":6,"whatsapp":"2290155510000","lieu":"Zopah, Abomey-Calavi"}</script>
+<script type="application/json" id="donnees">{"prixJour":30000,"wifiSemaine":5000,"menage":5000,"capacite":6,"whatsapp":"2290155510000","lieu":"Zopah, Abomey-Calavi","mesure":"G-6SGB9YV3C8"}</script>
 <script src="assets/scripts/gsap.min.js" defer></script>
 <script src="assets/scripts/ScrollTrigger.min.js" defer></script>
 <script src="assets/scripts/lenis.min.js" defer></script>
 <script src="assets/mouvement.js" defer></script>
 <script src="assets/commun.js" defer></script>
 <script src="assets/zoom.js" defer></script>
+<script src="assets/mesure.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(window.MakHomMouvement)window.MakHomMouvement(function(gsap,ScrollTrigger,lenis){
 /* Arrivée : six volets s'ouvrent sur la photo, puis le titre monte ligne par ligne. Une seule fois, au chargement. */
 (function(){

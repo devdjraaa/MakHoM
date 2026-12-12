@@ -1,6 +1,6 @@
 /* Morceaux de page communs aux propositions. Les faits viennent de donnees.mjs, rien n'est écrit en dur ailleurs. */
 import { existsSync, readFileSync } from 'node:fs';
-import { adresseSite, conditions, credit, essentiel, faq, fcfa, lieu, logement, partage, pieces } from './donnees.mjs';
+import { adresseSite, conditions, credit, essentiel, faq, fcfa, lieu, logement, mesure, partage, pieces } from './donnees.mjs';
 
 const manifeste = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 'utf8'));
 // Chemin relatif vers public/assets, selon l'emplacement de la page construite :
@@ -196,16 +196,31 @@ const flottant = () =>
   `<a class="flottant" data-question href="${waStatique(`Bonjour, j’ai une question sur l’appartement de ${lieu}.`)}">${icone('message')}Poser une question</a>`;
 
 /**
+ * Bandeau d'accord pour la mesure d'audience, caché jusqu'à ce que assets/mesure.js l'ouvre.
+ * Refuser est aussi simple qu'accepter : deux boutons de même taille, côte à côte.
+ */
+const choixMesure = () => `<section class="choix-mesure" id="choix-mesure" aria-labelledby="choix-mesure-titre" hidden>
+  <p class="choix-mesure-titre" id="choix-mesure-titre">Mesure d’audience</p>
+  <p>Avec votre accord, Google Analytics compte les visites du site (cookies de mesure). Si vous refusez, rien n’est mesuré. Lien « Cookies » en bas de page pour changer d’avis.</p>
+  <div class="choix-mesure-actions">
+    <button type="button" class="btn btn-secondaire" data-mesure="non">Refuser</button>
+    <button type="button" class="btn btn-principal" data-mesure="oui">Accepter</button>
+  </div>
+</section>`;
+
+/**
  * Page complète.
  * anime : charge GSAP, ScrollTrigger, Lenis et mouvement.js ; `script` est le corps de la fonction d'animation,
  * appelée avec (gsap, ScrollTrigger, lenis).
  */
 export function page({ id, numero, total, nom, titre, description, theme, css, corps, script = '', anime = false, zoom = false, badge = '', maquette = true, polices = [] }) {
-  const donnees = { prixJour: logement.prixJour, wifiSemaine: logement.wifiSemaine, menage: logement.menage, capacite: logement.capacite, whatsapp: logement.whatsapp, lieu };
+  // Mesure d'audience : sur la page en ligne seulement (jamais sur les maquettes), et si l'identifiant est renseigné.
+  const mesurer = !maquette && Boolean(mesure.google);
+  const donnees = { prixJour: logement.prixJour, wifiSemaine: logement.wifiSemaine, menage: logement.menage, capacite: logement.capacite, whatsapp: logement.whatsapp, lieu, ...(mesurer ? { mesure: mesure.google } : {}) };
   const tete = anime
     ? `<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' anim');setTimeout(function(){if(!window.__mouvementPret)document.documentElement.classList.remove('anim')},2500)</script>`
     : `<script>document.documentElement.className='js'</script>`;
-  const fichiers = [...(anime ? ['scripts/gsap.min.js', 'scripts/ScrollTrigger.min.js', 'scripts/lenis.min.js', 'mouvement.js'] : []), 'commun.js', ...(zoom ? ['zoom.js'] : [])];
+  const fichiers = [...(anime ? ['scripts/gsap.min.js', 'scripts/ScrollTrigger.min.js', 'scripts/lenis.min.js', 'mouvement.js'] : []), 'commun.js', ...(zoom ? ['zoom.js'] : []), ...(mesurer ? ['mesure.js'] : [])];
   const scripts = fichiers.map((s) => `<script src="${ASSETS}/${s}" defer></script>`).join('\n');
   // Pages animées : les scripts sont chargés avant les photos. Sinon les photos passent devant et, sur une connexion
   // lente, les scripts arrivent après le délai de secours : la page reste alors sans animation. Puis les polices indiquées.
@@ -243,7 +258,7 @@ ${precharges}<link rel="stylesheet" href="${ASSETS}/polices/polices.css">
 ${sprite()}
 ${corps}
 ${flottant()}
-${etiquette}
+${mesurer ? `${choixMesure()}\n` : ''}${etiquette}
 <script type="application/json" id="donnees">${JSON.stringify(donnees)}</script>
 ${scripts}
 ${init}

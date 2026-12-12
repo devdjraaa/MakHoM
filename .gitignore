@@ -43,3 +43,6 @@ apercu.png
 
 # Documents client (contrat, photos sources) : jamais publiés
 /client/
+
+# aperçu local du récapitulatif mensuel (outils/recap-mensuel.mjs)
+recap-apercu.html

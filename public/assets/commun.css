@@ -144,6 +144,36 @@ button, input, select { font: inherit; color: inherit; }
 .flottant.est-visible { opacity: 1; transform: none; pointer-events: auto; }
 html:not(.js) .flottant { opacity: 1; transform: none; pointer-events: auto; }
 
+/* ---------- Bandeau d'accord pour la mesure d'audience (assets/mesure.js) ----------
+   En bas à droite sur grand écran, pour ne pas couvrir les boutons de l'accueil (en bas à gauche) ;
+   pleine largeur sur téléphone. Le bouton flottant s'efface tant que le bandeau est ouvert. */
+.choix-mesure {
+  --accent: #fff; --accent-texte: #1d130e;
+  position: fixed; right: 16px; bottom: 16px; z-index: 50;
+  width: min(400px, calc(100vw - 32px));
+  display: grid; gap: 12px; padding: 20px;
+  border-radius: 18px; background: #1d130e; color: #fff;
+  box-shadow: 0 18px 50px -18px rgb(0 0 0 / .6);
+  font-size: .9375rem; line-height: 1.5;
+  animation: choix-arrivee .45s cubic-bezier(.2, .7, .2, 1) both;
+}
+.choix-mesure[hidden] { display: none; }
+.choix-mesure p { color: rgb(255 255 255 / .8); }
+.choix-mesure .choix-mesure-titre { color: #fff; font-weight: 600; font-size: 1rem; }
+.choix-mesure-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.choix-mesure .btn { min-height: 44px; padding: 0 1em; }
+.choix-mesure :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@keyframes choix-arrivee { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .choix-mesure { animation: none; } }
+@media (max-width: 640px) {
+  .choix-mesure { left: 12px; right: 12px; bottom: 12px; width: auto; gap: 10px; padding: 16px; font-size: .875rem; }
+}
+html.choix-ouvert .flottant { visibility: hidden; }
+.pied-cookies {
+  padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+
 /* ---------- Photos cliquables (assets/zoom.js) ---------- */
 .zoomable { position: relative; display: block; cursor: zoom-in; }
 .loupe {

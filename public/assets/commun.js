@@ -132,6 +132,8 @@
         'Ces dates sont-elles disponibles ?',
       ].join('\n');
       window.open(lienWhatsApp(message), '_blank', 'noopener');
+      // Signal pour la mesure d'audience (assets/mesure.js), s'il y en a une et que le visiteur l'a acceptée.
+      document.dispatchEvent(new CustomEvent('makhom:reservation', { detail: { jours: c.jours, personnes: e.personnes } }));
     });
   }
 

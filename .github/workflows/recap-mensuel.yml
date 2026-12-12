@@ -1,0 +1,52 @@
+name: Récapitulatif mensuel (Google Analytics)
+
+# Envoie par e-mail le récapitulatif de la mesure d'audience (outils/recap-mensuel.mjs) :
+# période du 22 du mois précédent au 21 du mois en cours.
+# Secrets du dépôt à renseigner : GA_PROPRIETE, GA_CLE_SERVICE, GMAIL_ADRESSE, GMAIL_MOT_DE_PASSE, RECAP_DESTINATAIRE.
+
+on:
+  schedule:
+    # Le 22 de chaque mois à 8 h UTC, soit 9 h au Bénin (UTC+1, sans heure d'été).
+    # GitHub lance parfois les tâches planifiées avec quelques minutes de retard.
+    - cron: '0 8 22 * *'
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: 'Essai : envoyer un e-mail avec des chiffres fictifs, sans interroger Google Analytics'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write # pour garder la planification active (dernière étape)
+
+concurrency:
+  group: recap-mensuel
+  cancel-in-progress: false
+
+jobs:
+  recap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Composer et envoyer le récapitulatif
+        run: node outils/recap-mensuel.mjs
+        env:
+          GA_PROPRIETE: ${{ secrets.GA_PROPRIETE }}
+          GA_CLE_SERVICE: ${{ secrets.GA_CLE_SERVICE }}
+          GMAIL_ADRESSE: ${{ secrets.GMAIL_ADRESSE }}
+          GMAIL_MOT_DE_PASSE: ${{ secrets.GMAIL_MOT_DE_PASSE }}
+          RECAP_DESTINATAIRE: ${{ secrets.RECAP_DESTINATAIRE }}
+          RECAP_DEMO: ${{ inputs.demo && '1' || '' }}
+      # Sur un dépôt public, GitHub suspend les tâches planifiées après 60 jours sans activité dans le dépôt.
+      # Réactiver ce déclenchement à chaque passage remet ce délai à zéro.
+      - name: Garder la planification active
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/recap-mensuel.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

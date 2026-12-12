@@ -177,6 +177,13 @@ export const adresseSite = 'https://devdjraaa.github.io/MakHoM/';
 export const credit = { nom: 'Novafriq', adresse: 'https://novafriq.africa/' };
 
 /**
+ * Mesure d'audience : Google Analytics 4, sur la page en ligne seulement, chargé après l'accord du visiteur
+ * (bandeau, assets/mesure.js). `google` est l'identifiant de mesure « G-… » du flux Web de la propriété
+ * (Admin > Flux de données). Vide : ni bandeau ni mesure.
+ */
+export const mesure = { google: 'G-6SGB9YV3C8' };
+
+/**
  * Image de ces aperçus : la deuxième photo de la galerie, recadrée en 1200 × 630 par outils/partage.py.
  * Le texte décrit ce que montre le recadrage (le climatiseur, en haut de la photo, n'y figure pas).
  */
